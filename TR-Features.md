@@ -138,10 +138,13 @@ Herhangi bir doğrulayıcı uygulamayla iki faktörlü kimlik doğrulama.
 
 ---
 
-## 🧙 Kurulum Sihirbazı
+## 🧙 Yapılandırma Asistanı
 
-**Ayarlar → Sihirbazı Başlat** üzerinden yeniden başlatılabilir:
-dil · tasarım stili · vurgu rengi · birimler · gösterge kartları · sekmeler · push bildirimleri · onay
+**Ayarlar → Asistanı Başlat** üzerinden yeniden başlatılabilir. Tüm değişiklikler yalnızca son adımda kaydedilir — her adım atlanabilir.
+
+**Adminler (16 adım):** Dil · **Tesla OAuth** · **Araçlar** · **Sanal Anahtar** · **Fleet Telemetry** · **Elektrik fiyatı** · **Yasal kontrol** · Harici API'lar · İzleme · Tasarım → Özet
+
+**Kullanıcılar (8 adım):** Dil · Tasarım · Renk · Birimler · Gösterge · Gezinme · Bildirimler · Özet
 
 ---
 

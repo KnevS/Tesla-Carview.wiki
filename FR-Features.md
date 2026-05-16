@@ -158,8 +158,11 @@ Authentification à deux facteurs avec n'importe quelle application d'authentifi
 
 ## 🧙 Assistant de configuration
 
-Relançable depuis **Paramètres → Lancer l'assistant** :
-langue · design · couleur · unités · cartes du tableau de bord · onglets · notifications push · confirmation
+Relançable depuis **Paramètres → Lancer l'assistant**. Toutes les modifications sont appliquées uniquement au dernier pas — chaque étape peut être ignorée.
+
+**Admins (16 étapes) :** Langue · **Tesla OAuth** · **Véhicules** · **Clé virtuelle** · **Fleet Telemetry** · **Prix électricité** · **Vérification légale** · APIs externes · Monitoring · Design → Résumé
+
+**Utilisateurs (8 étapes) :** Langue · Design · Couleur · Unités · Tableau de bord · Navigation · Notifications · Résumé
 
 ---
 

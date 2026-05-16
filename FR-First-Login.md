@@ -39,12 +39,24 @@ Tesla Carview prend en charge plusieurs comptes isolés sur un seul serveur — 
 
 ## L'assistant de configuration
 
-Si c'est la première fois que vous connectez un compte Tesla, un assistant vous guide à travers :
+Après la première connexion, l'**assistant de configuration** s'ouvre automatiquement et vous guide à travers toutes les étapes critiques. Il peut être relancé à tout moment via **Paramètres → Lancer l'assistant**.
 
-1. **Connecter le compte Tesla** → Voir [Configuration de l'API Tesla](FR-Tesla-API-Setup)
-2. **Sélectionner le véhicule** → Choisissez la voiture à suivre
-3. **Contenus légaux** → Configurer les mentions légales/la politique de confidentialité (requis si accessible publiquement)
-4. **Terminé !** → Vous êtes redirigé vers le tableau de bord
+**Pour les admins** — 16 étapes dans l'ordre des dépendances :
+
+| Étape | Description |
+|-------|-------------|
+| Langue | Définir la langue de l'app |
+| **Tesla OAuth** | Connecter le compte Tesla (bouton → popup → actualisation automatique) |
+| **Véhicules** | Synchroniser les véhicules depuis le compte Tesla |
+| **Clé virtuelle** | Afficher, copier et associer le lien d'enregistrement |
+| **Fleet Telemetry** | Activer le suivi GPS par véhicule et vérifier le statut |
+| **Prix de l'électricité** | Tarif de recharge à domicile par véhicule |
+| **Vérification légale** | Scan des espaces réservés ouverts dans les textes juridiques |
+| APIs externes | Configurer OCM, HERE Maps, Grok/xAI |
+| Monitoring | Auto-guérison + e-mail d'alerte |
+| Design → Résumé | Préférences ; toutes les modifications sauvegardées à la fin |
+
+> Chaque étape peut être ignorée. L'assistant peut être relancé à tout moment.
 
 ---
 
