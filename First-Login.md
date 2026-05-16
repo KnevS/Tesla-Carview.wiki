@@ -35,26 +35,14 @@ Tesla Carview supports multiple isolated accounts on one server — called **ten
 
 ---
 
-## The settings wizard
+## The setup wizard
 
-After the first login, the **settings assistant** opens automatically and guides you through all critical setup steps. It can be relaunched at any time via **Settings → Launch assistant**.
+If this is the first time you've connected a Tesla account, a setup wizard guides you through:
 
-**For admins** — 16 steps in dependency order:
-
-| Step | What happens |
-|------|-------------|
-| Language | Set app language |
-| **Tesla OAuth** | Connect Tesla account (button → popup → automatic status refresh) |
-| **Vehicles** | Sync vehicles from Tesla account |
-| **Virtual Key** | Show, copy and pair the registration link |
-| **Fleet Telemetry** | Activate GPS tracking per vehicle and check status |
-| **Electricity price** | Home charging rate per vehicle for cost calculations |
-| **Legal check** | Scan for open mandatory placeholders in imprint/privacy/terms |
-| External APIs | Configure OCM, HERE Maps, Grok/xAI |
-| Monitoring | Self-healing + alert email |
-| Design → Summary | Preferences; all changes saved together at the end |
-
-> Every step can be skipped. The assistant can be relaunched at any time.
+1. **Connect Tesla Account** → See [Tesla API Setup](Tesla-API-Setup)
+2. **Select Vehicle** → Choose which car to track
+3. **Legal content** → Configure imprint/privacy (required if publicly accessible)
+4. **Done!** → You're taken to the Dashboard
 
 ---
 

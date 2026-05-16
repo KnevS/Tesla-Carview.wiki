@@ -139,11 +139,8 @@ Autenticación de dos factores con cualquier aplicación autenticadora.
 
 ## 🧙 Asistente de configuración
 
-Relanzable desde **Configuración → Iniciar asistente**. Todos los cambios se guardan juntos al final — cada paso puede omitirse.
-
-**Admins (16 pasos):** Idioma · **Tesla OAuth** · **Vehículos** · **Clave virtual** · **Fleet Telemetry** · **Precio electricidad** · **Verificación legal** · APIs externas · Monitorización · Diseño → Resumen
-
-**Usuarios (8 pasos):** Idioma · Diseño · Color · Unidades · Panel · Navegación · Notificaciones · Resumen
+Relanzable desde **Configuración → Iniciar asistente**:
+idioma · diseño · color de acento · unidades · tarjetas del panel · pestañas · notificaciones push · confirmación
 
 ---
 

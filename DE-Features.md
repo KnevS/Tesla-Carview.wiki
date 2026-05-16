@@ -179,26 +179,17 @@ Standard-Benutzername/Passwort-Authentifizierung mit bcrypt. Admins können Rese
 
 ---
 
-## 🧙 Einstellungs-Wizard
+## 🧙 Einrichtungs-Wizard
 
-Ein schrittweiser Assistent führt durch die vollständige Erstkonfiguration und kann jederzeit unter **Einstellungen → Assistent starten** neu geöffnet werden. Alle Änderungen werden erst beim letzten Schritt „Speichern & Anwenden" übernommen — jeder Schritt kann übersprungen werden.
-
-**Admin-Wizard (16 Schritte, in Abhängigkeitsreihenfolge):**
-
-| Schritt | Was passiert |
-|---------|-------------|
-| Sprache | App-Sprache wählen |
-| **Tesla OAuth** | Tesla-Konto verbinden — Popup schließt sich nach dem Login automatisch |
-| **Fahrzeuge** | Fahrzeuge aus Tesla-Konto synchronisieren |
-| **Virtual Key** | Registrierungs-Link für Smartphone-Pairing kopieren |
-| **Fleet Telemetry** | Echtzeit-GPS pro Fahrzeug aktivieren; farbige Status-Badges |
-| **Strompreis** | Heimlade-Tarif (€/kWh) pro Fahrzeug für Kostenberechnung |
-| **Legal-Check** | Automatischer Scan auf offene `<<Platzhalter>>` in allen Rechtstexten |
-| Externe APIs | OCM Ladestationen, HERE Maps Verkehr, Grok/xAI |
-| Monitoring | Selbstheilung + Alert-E-Mail |
-| Design → Zusammenfassung | Design, Farbe, Einheiten, Dashboard, Navigation, Benachrichtigungen |
-
-**Nutzer-Wizard:** Sprache → Design → Farbe → Einheiten → Dashboard → Navigation → Benachrichtigungen → Zusammenfassung
+Ein schrittweiser Wizard führt durch die Erstkonfiguration und kann jederzeit unter **Einstellungen → Wizard starten** neu gestartet werden:
+1. Oberflächensprache
+2. Design-Stil (Glass / Cyber / Minimal / Sport)
+3. Akzentfarbe
+4. Einheiten (km/mi, °C/°F, kWh/mi)
+5. Dashboard-Karten (sichtbar & Reihenfolge)
+6. Navigations-Tabs
+7. Push-Benachrichtigungen
+8. Zusammenfassung & Bestätigen
 
 ---
 

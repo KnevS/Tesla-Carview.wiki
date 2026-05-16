@@ -188,26 +188,17 @@ Standard username/password authentication with bcrypt hashing. Admins can genera
 
 ---
 
-## 🧙 Settings Wizard
+## 🧙 Setup Wizard
 
-A step-by-step wizard guides through the complete initial setup and can be relaunched anytime from **Settings → Launch assistant**. All changes are saved together only at the final "Save & Apply" step — every step can be skipped.
-
-**Admin wizard (16 steps, in dependency order):**
-
-| Step | What happens |
-|------|-------------|
-| Language | Choose app language |
-| **Tesla OAuth** | Connect Tesla account — popup closes automatically after login |
-| **Vehicles** | Sync vehicles from Tesla account |
-| **Virtual Key** | Copy registration link for smartphone pairing |
-| **Fleet Telemetry** | Activate real-time GPS per vehicle; colour-coded status badges |
-| **Electricity price** | Home charging rate (€/kWh) per vehicle for cost calculations |
-| **Legal check** | Auto-scan for open `<<placeholders>>` across all legal texts |
-| External APIs | OCM charging stations, HERE Maps traffic, Grok/xAI |
-| Monitoring | Self-healing + alert email |
-| Design → Summary | Design, colour, units, dashboard, navigation, notifications |
-
-**Non-admin wizard:** Language → Design → Colour → Units → Dashboard → Navigation → Notifications → Summary
+A step-by-step wizard guides you through the initial configuration and can be relaunched anytime from **Settings → Launch Wizard**:
+1. Interface language
+2. Design style (Glass / Cyber / Minimal / Sport)
+3. Accent colour
+4. Units (km/mi, °C/°F, kWh/mi)
+5. Dashboard card visibility and order
+6. Navigation tabs
+7. Push notifications
+8. Summary & confirm
 
 ---
 

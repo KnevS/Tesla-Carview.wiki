@@ -37,26 +37,19 @@ Tesla Carview unterstützt mehrere voneinander isolierte Konten auf einem Server
 
 ---
 
-## Der Einstellungs-Wizard
+## Der Setup-Wizard
 
-Beim ersten Login öffnet der **Einstellungs-Assistent** automatisch und führt dich durch alle kritischen Einrichtungsschritte. Er kann jederzeit über **Einstellungen → Assistent starten** erneut geöffnet werden.
+Wenn du zum ersten Mal nach der Installation einloggst, öffnet die App automatisch **/setup** im Browser, sofern noch kein Administrator-Account existiert:
 
-**Für Admins** — 16 Schritte in Abhängigkeitsreihenfolge:
+1. **Administrator-Konto anlegen** — Benutzername und sicheres Passwort setzen
+2. Weiterleitung zum Login
 
-| Schritt | Was passiert |
-|---------|-------------|
-| Sprache | App-Sprache festlegen |
-| **Tesla OAuth** | Tesla-Konto verbinden (Button → Popup → automatische Statusaktualisierung) |
-| **Fahrzeuge** | Fahrzeuge aus dem Tesla-Konto synchronisieren |
-| **Virtual Key** | Registrierungs-Link anzeigen, kopieren und pairen |
-| **Fleet Telemetry** | GPS-Tracking pro Fahrzeug aktivieren und Status prüfen |
-| **Strompreis** | Heimlade-Tarif pro Fahrzeug für Kostenkalkulation |
-| **Legal-Check** | Scan auf offene Pflicht-Platzhalter in Impressum/Datenschutz/AGB |
-| Externe APIs | OCM, HERE Maps, Grok/xAI konfigurieren |
-| Monitoring | Selbstheilung + Alert-E-Mail |
-| Design → Zusammenfassung | Präferenzen; alle Änderungen erst am Ende speichern |
+Danach beim ersten Login wird ein **Verbindungs-Wizard** geführt:
 
-> Alle Schritte können übersprungen werden. Der Assistent kann jederzeit neu gestartet werden.
+1. **Tesla-Konto verbinden** → Siehe [Tesla API Setup](DE-Tesla-API-Setup)
+2. **Fahrzeug auswählen** → Welches Auto soll getrackt werden
+3. **Rechtliche Inhalte** → Impressum/Datenschutz konfigurieren (erforderlich bei öffentlichem Zugang)
+4. **Fertig!** → Du wirst zum Dashboard weitergeleitet
 
 ---
 

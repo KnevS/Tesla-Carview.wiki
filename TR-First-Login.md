@@ -37,26 +37,14 @@ Tesla Carview tek bir sunucuda birden fazla izole hesabı destekler — bunlara 
 
 ---
 
-## Yapılandırma asistanı
+## Kurulum sihirbazı
 
-İlk girişten sonra **yapılandırma asistanı** otomatik olarak açılır ve tüm kritik kurulum adımlarında seni yönlendirir. **Ayarlar → Asistanı başlat** menüsünden istediğin zaman yeniden açılabilir.
+Tesla hesabını ilk kez bağlıyorsan, bir kurulum sihirbazı seni şu adımlardan geçirir:
 
-**Adminler için** — bağımlılık sırasına göre 16 adım:
-
-| Adım | Açıklama |
-|------|----------|
-| Dil | Uygulama dilini ayarla |
-| **Tesla OAuth** | Tesla hesabını bağla (buton → popup → otomatik yenileme) |
-| **Araçlar** | Tesla hesabından araçları senkronize et |
-| **Sanal Anahtar** | Kayıt bağlantısını göster, kopyala ve eşleştir |
-| **Fleet Telemetry** | Araç başına GPS takibini etkinleştir ve durumu kontrol et |
-| **Elektrik fiyatı** | Araç başına ev şarj tarifi |
-| **Yasal kontrol** | Yasal metinlerdeki açık yer tutucuların taraması |
-| Harici API'lar | OCM, HERE Maps, Grok/xAI yapılandır |
-| İzleme | Otomatik iyileştirme + uyarı e-postası |
-| Tasarım → Özet | Tercihler; tüm değişiklikler sonda kaydedilir |
-
-> Her adım atlanabilir. Asistan istediğin zaman yeniden başlatılabilir.
+1. **Tesla Hesabını Bağla** → [Tesla API Kurulumu](TR-Tesla-API-Setup)'na bak
+2. **Araç Seç** → Hangi arabayı takip edeceğini seç
+3. **Yasal içerik** → Imprint/gizlilik yapılandır (kamuya açık erişilebilirse gerekli)
+4. **Bitti!** → Panele götürülürsün
 
 ---
 
