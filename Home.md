@@ -96,4 +96,4 @@ This Wiki is the guided entry point. If you prefer reading raw Markdown with ful
 *This wiki is automatically generated from the repository. Last updated: see [commits](https://github.com/KnevS/Tesla-Carview/commits/main).*
 
 ---
-<!-- wiki-autosync --> *Auto-synced from [`038bcbe`](https://github.com/KnevS/Tesla-Carview/commit/038bcbe09a9cf630cc3651ae6d5a855d0a1c1696) · 2026-05-16 22:30 UTC*
+<!-- wiki-autosync --> *Auto-synced from [`1847271`](https://github.com/KnevS/Tesla-Carview/commit/1847271acfeed27c2d68f26883442e922ca98567) · 2026-05-17 13:02 UTC*
