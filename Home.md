@@ -53,6 +53,10 @@ Full license details: [License & Usage Rights](License-and-Usage)
 
 → **[Tesla API Setup](Tesla-API-Setup)** — Developer account, tokens, Virtual Key
 
+### I want to see what it looks like
+
+→ **[Screenshots](Screenshots)** — Dashboard, trips, charging plan, controls, company car mode
+
 ### I want to understand all the features
 
 → **[Features Overview](Features)** — Dashboard, trips, charging, controls, and more
