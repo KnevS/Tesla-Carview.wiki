@@ -24,7 +24,6 @@
 - [Backup & Restore](Backup-and-Restore)
 
 **📱 Reference**
-- [Screenshots](Screenshots)
 - [Features Overview](Features)
 - [Troubleshooting](Troubleshooting)
 - [License & Usage](License-and-Usage)
@@ -55,7 +54,6 @@
 - [Backup & Wiederherstellung](DE-Backup-and-Restore)
 
 **📱 Referenz**
-- [Screenshots](DE-Screenshots)
 - [Funktionsübersicht](DE-Features)
 - [Fehlerbehebung](DE-Troubleshooting)
 - [Lizenz & Nutzung](DE-License-and-Usage)

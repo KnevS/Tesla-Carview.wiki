@@ -53,10 +53,6 @@ Full license details: [License & Usage Rights](License-and-Usage)
 
 → **[Tesla API Setup](Tesla-API-Setup)** — Developer account, tokens, Virtual Key
 
-### I want to see what it looks like
-
-→ **[Screenshots](Screenshots)** — Dashboard, trips, charging plan, controls, company car mode
-
 ### I want to understand all the features
 
 → **[Features Overview](Features)** — Dashboard, trips, charging, controls, and more
@@ -100,4 +96,4 @@ This Wiki is the guided entry point. If you prefer reading raw Markdown with ful
 *This wiki is automatically generated from the repository. Last updated: see [commits](https://github.com/KnevS/Tesla-Carview/commits/main).*
 
 ---
-<!-- wiki-autosync --> *Auto-synced from [`34738fb`](https://github.com/KnevS/Tesla-Carview/commit/34738fb84d520aade66fed0a599cc4b863a8f601) · 2026-05-18 08:38 UTC*
+<!-- wiki-autosync --> *Auto-synced from [`2942345`](https://github.com/KnevS/Tesla-Carview/commit/29423459fc4f115e705b86f35019c0b652aa9a21) · 2026-05-18 17:38 UTC*
