@@ -181,16 +181,19 @@ certbot --nginx -d my-tesla.freeddns.org
 
 Un VPS (Virtual Private Server) est un petit serveur Linux loué avec une **IP publique fixe et permanente**. Pas de DynDNS, pas de redirection de ports.
 
-**Comparatif de prix (2025) :**
+**Comparatif de prix (2026) :**
 
-| Hébergeur | Produit | Prix/mois |
-|---|---|---|
-| [Hetzner](https://www.hetzner.com) | CX22 | ~4,35 € |
-| [netcup](https://www.netcup.eu) | VPS 1000 G11 | ~4,44 € |
-| [Contabo](https://contabo.com) | VPS S | ~5,99 € |
+| Hébergeur | Produit | Prix/mois | Specs | Remarque |
+|---|---|---|---|---|
+| [netcup](https://www.netcup.com/en/server/vps-lite) | **VPS nano G11s** ⭐ | **~3,08 €** | 2 vCore · 2 Go · 60 Go SSD | **Recommandé** — DC allemand, trafic illimité |
+| [netcup](https://www.netcup.eu) | VPS 1000 G11 | ~4,44 € | 2 vCore · 2 Go · 40 Go SSD | Plus de marge de performance |
+| [Hetzner](https://www.hetzner.com) | CX22 | ~4,35 € | 2 vCPU · 4 Go · 40 Go | Très fiable |
+| [Contabo](https://contabo.com) | VPS S | ~5,99 € | 4 vCPU · 8 Go · 100 Go | Beaucoup de stockage |
 
-**Installation (exemple : Hetzner) :**
-1. Inscrivez-vous → créez un serveur → choisissez Ubuntu 24.04 → notez l'IP publique
+> 💡 **Code de réduction netcup :** Demandez un code personnel à [rabatt-code-netcup@krische.com](mailto:rabatt-code-netcup@krische.com) (objet : « netcup TeslaView »).
+
+**Installation (exemple : netcup) :**
+1. Inscrivez-vous sur [netcup.com](https://www.netcup.com/en/server/vps-lite) → commandez le VPS nano G11s → choisissez Ubuntu 24.04 → notez l'IP publique
 2. Connectez-vous en SSH : `ssh root@YOUR-SERVER-IP`
 3. Lancez le script d'installation :
    ```bash
