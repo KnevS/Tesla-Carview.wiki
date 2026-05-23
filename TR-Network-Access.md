@@ -180,19 +180,16 @@ certbot --nginx -d tesla-benim.freeddns.org
 
 Bir VPS (Virtual Private Server), **sabit ve kalıcı bir genel IP'ye sahip** küçük bir kiralık Linux sunucusudur. DynDNS, port yönlendirme gerekmez.
 
-**Fiyat karşılaştırması (2026):**
+**Fiyat karşılaştırması (2025):**
 
-| Sağlayıcı | Ürün | Fiyat/ay | Özellikler | Not |
-|---|---|---|---|---|
-| [netcup](https://www.netcup.com/en/server/vps-lite) | **VPS nano G11s** ⭐ | **~3,08 €** | 2 vCore · 2 GB · 60 GB SSD | **Önerilen** — Alman DC, sınırsız trafik |
-| [netcup](https://www.netcup.eu) | VPS 1000 G11 | ~4,44 € | 2 vCore · 2 GB · 40 GB SSD | Daha fazla performans payı |
-| [Hetzner](https://www.hetzner.com) | CX22 | ~4,35 € | 2 vCPU · 4 GB · 40 GB | Çok güvenilir |
-| [Contabo](https://contabo.com) | VPS S | ~5,99 € | 4 vCPU · 8 GB · 100 GB | Çok depolama |
+| Sağlayıcı | Ürün | Fiyat/ay |
+|---|---|---|
+| [Hetzner](https://www.hetzner.com) | CX22 | ~4,35 € |
+| [netcup](https://www.netcup.eu) | VPS 1000 G11 | ~4,44 € |
+| [Contabo](https://contabo.com) | VPS S | ~5,99 € |
 
-> 💡 **netcup indirim kodu:** Kişisel bir indirim kodu için [rabatt-code-netcup@krische.com](mailto:rabatt-code-netcup@krische.com) adresine e-posta gönderin (konu: «netcup TeslaView»).
-
-**Kurulum (örnek: netcup):**
-1. [netcup.com](https://www.netcup.com/en/server/vps-lite) adresine kaydol → VPS nano G11s sipariş et → Ubuntu 24.04 seç → genel IP'yi not al
+**Kurulum (örnek: Hetzner):**
+1. Kaydol → sunucu oluştur → Ubuntu 24.04 seç → genel IP'yi not al
 2. SSH ile bağlan: `ssh root@SUNUCU-IP'N`
 3. Kurulum betiğini çalıştır:
    ```bash
