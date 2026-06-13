@@ -20,7 +20,7 @@ Tesla Carview deckt den gesamten Lebenszyklus deines Tesla ab — vom Tracking j
 | 🎮 Fahrzeugsteuerung | Klima, Schlösser, Laden, OTA, geplantes Laden |
 | 📝 Wartungsbuch | Wartungseinträge, Intervalle, Push-Erinnerungen |
 | 💬 Grok Chat | xAI-gestützter KI-Assistent mit Fahrzeugkontext |
-| 📤 Export | CSV, JSON, PDF-Rechnungen, vollständiges Backup |
+| 📤 Export | CSV, JSON, **PDF-Fahrtenbuch**, PDF-Abrechnungen, vollständiges Backup |
 | 🔐 Sicherheit | Passkeys, MFA (TOTP), QR-SSO für Tesla-Browser |
 | 🌍 Mehrsprachig | DE · EN · FR · ES · TR · EL |
 | 📱 PWA | Auf Home-Screen installierbar, Offline-Shell |
@@ -259,14 +259,34 @@ Die installierte PWA cachet die App-Shell, funktioniert offline für gecachte Se
 
 ---
 
-## 🔔 Push-Benachrichtigungen
+## 🔔 Benachrichtigungen (Web Push · Telegram · E-Mail)
 
-Benachrichtigungen werden gesendet wenn:
-- Laden abgeschlossen ist
-- Ein Wartungsintervall bald fällig wird
-- Ein Software-Update verfügbar ist
+Tesla Carview sendet Benachrichtigungen **parallel über alle konfigurierten Kanäle**:
 
-**Einrichten:** Einstellungen → Push-Benachrichtigungen → Aktivieren.
+| Kanal | Voraussetzung |
+|---|---|
+| **Web Push** | Browser-Berechtigung erteilen (Einstellungen → Benachrichtigungen) |
+| **Telegram** | Bot mit `/start` verknüpfen (Einstellungen → Telegram) |
+| **E-Mail** | SMTP in Admin → System konfigurieren |
+
+**Ereignisse die Benachrichtigungen auslösen:**
+- Laden abgeschlossen (inkl. End-SOC und geladene kWh)
+- SOC-Schwellwert über- oder unterschritten
+- Geofence betreten oder verlassen
+- Wartungsintervall demnächst fällig
+- Software-Update verfügbar
+- Sentry-Wächter-Alarm
+
+**SMTP-Konfiguration** (Admin → System → E-Mail-Versand):
+
+| Einstellung | Beispiel |
+|---|---|
+| `smtp.host` | `smtp.gmail.com` |
+| `smtp.port` | `587` (STARTTLS) oder `465` (SSL) |
+| `smtp.user` | E-Mail-Adresse |
+| `smtp.password` | Passwort oder App-Passwort |
+
+Nicht konfigurierte Kanäle werden still ignoriert — kein Fehler, nur keine Nachricht.
 
 ---
 
