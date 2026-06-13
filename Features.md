@@ -29,7 +29,7 @@ Tesla Carview covers the full lifecycle of your Tesla — from tracking every tr
 | 🎮 Vehicle Control | Climate, locks, charging, OTA, scheduled charging |
 | 📝 Service Logbook | Maintenance records, intervals, push reminders |
 | 💬 Grok Chat | xAI-powered AI assistant with vehicle context |
-| 📤 Export | CSV, JSON, PDF invoices, full backup |
+| 📤 Export | CSV, JSON, **PDF trip log**, PDF invoices, full backup |
 | 🔐 Security | Passkeys, MFA (TOTP), QR-SSO for Tesla browser |
 | 🌍 Multi-Language | DE · EN · FR · ES · TR · EL |
 | 📱 PWA | Installable on home screen, offline shell |
@@ -268,14 +268,34 @@ The installed PWA caches the app shell, works offline for cached pages, and rece
 
 ---
 
-## 🔔 Push Notifications
+## 🔔 Notifications (Web Push · Telegram · Email)
 
-Get notified when:
-- Charging is complete
-- A service interval is approaching
-- A software update is available
+Tesla Carview sends notifications **in parallel through all configured channels**:
 
-**Setup:** Settings → Push Notifications → Enable.
+| Channel | Requirement |
+|---|---|
+| **Web Push** | Grant browser permission (Settings → Notifications) |
+| **Telegram** | Link bot with `/start` (Settings → Telegram) |
+| **Email** | Configure SMTP in Admin → System |
+
+**Trigger events:**
+- Charging complete (including end SOC and kWh added)
+- SOC threshold crossed (above/below)
+- Geofence entered or left
+- Service interval due soon
+- Software update available
+- Sentry alarm
+
+**SMTP configuration** (Admin → System → Email):
+
+| Setting | Example |
+|---|---|
+| `smtp.host` | `smtp.gmail.com` |
+| `smtp.port` | `587` (STARTTLS) or `465` (SSL) |
+| `smtp.user` | email address |
+| `smtp.password` | password or app password |
+
+Unconfigured channels are silently ignored — no error, just no message.
 
 ---
 

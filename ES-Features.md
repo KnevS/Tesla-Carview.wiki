@@ -29,7 +29,7 @@ Tesla Carview cubre todo el ciclo de vida de tu Tesla — desde el seguimiento d
 | 🎮 Control | Clima, cerraduras, carga, OTA, carga programada |
 | 📝 Libro de mantenimiento | Registros, intervalos, recordatorios push |
 | 💬 Grok Chat | Asistente IA xAI con contexto del vehículo |
-| 📤 Exportar | CSV, JSON, facturas PDF, copia de seguridad completa |
+| 📤 Exportar | CSV, JSON, **libro de viajes PDF**, facturas PDF, copia de seguridad completa |
 | 🔐 Seguridad | Passkeys, MFA (TOTP), QR-SSO para el navegador Tesla |
 | 🌍 Multilingüe | DE · EN · FR · ES · TR · EL |
 | 📱 PWA | Instalable en la pantalla de inicio, shell sin conexión |
@@ -198,9 +198,40 @@ Instala Tesla Carview en tu pantalla de inicio:
 
 ---
 
+## 🔔 Notificaciones (Web Push · Telegram · Email)
+
+Tesla Carview envía notificaciones **en paralelo a todos los canales configurados**:
+
+| Canal | Requisito |
+|---|---|
+| **Web Push** | Permiso del navegador (Ajustes → Notificaciones) |
+| **Telegram** | Vincular bot con `/start` (Ajustes → Telegram) |
+| **Email** | Configurar SMTP en Admin → Sistema |
+
+**Eventos disparadores:**
+- Carga completada (con SOC final y kWh añadidos)
+- Umbral SOC superado
+- Geocerca entrada o abandonada
+- Intervalo de mantenimiento próximo
+- Actualización de software disponible
+- Alarma Sentry
+
+**Configuración SMTP** (Admin → Sistema → Email):
+
+| Ajuste | Ejemplo |
+|---|---|
+| `smtp.host` | `smtp.gmail.com` |
+| `smtp.port` | `587` (STARTTLS) o `465` (SSL) |
+| `smtp.user` | dirección de email |
+| `smtp.password` | contraseña o contraseña de aplicación |
+
+Canales no configurados se ignoran silenciosamente — sin error.
+
+---
+
 ## 📤 Exportar & Copia de seguridad
 
-- Viajes, sesiones de carga, libro de mantenimiento — CSV o JSON
+- Viajes, sesiones de carga, libro de mantenimiento — CSV, JSON o **PDF** (libro de viajes)
 - **Copia de seguridad completa** — JSON restaurable via **Admin → Gestión de datos**
 
 ---

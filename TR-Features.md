@@ -29,7 +29,7 @@ Tesla Carview, Tesla'nızın tüm yaşam döngüsünü kapsar — her sürüşü
 | 🎮 Araç Kontrolü | İklim, kilitler, şarj, OTA, programlı şarj |
 | 📝 Bakım Defteri | Kayıtlar, aralıklar, push hatırlatıcılar |
 | 💬 Grok Chat | Araç bağlamıyla xAI destekli yapay zeka asistanı |
-| 📤 Dışa Aktarma | CSV, JSON, PDF faturaları, tam yedek |
+| 📤 Dışa Aktarma | CSV, JSON, **PDF seyahat günlüğü**, PDF faturaları, tam yedek |
 | 🔐 Güvenlik | Passkey'ler, MFA (TOTP), Tesla tarayıcısı için QR-SSO |
 | 🌍 Çok Dilli | DE · EN · FR · ES · TR · EL |
 | 📱 PWA | Ana ekrana kurulabilir, çevrimdışı kabuk |
@@ -198,9 +198,40 @@ Ana ekranınıza yükleyin:
 
 ---
 
+## 🔔 Bildirimler (Web Push · Telegram · E-posta)
+
+Tesla Carview bildirimleri **yapılandırılmış tüm kanallar üzerinden paralel olarak** gönderir:
+
+| Kanal | Gereksinim |
+|---|---|
+| **Web Push** | Tarayıcı izni (Ayarlar → Bildirimler) |
+| **Telegram** | Botu `/start` ile bağlayın (Ayarlar → Telegram) |
+| **E-posta** | Admin → Sistem'de SMTP yapılandırın |
+
+**Tetikleyici olaylar:**
+- Şarj tamamlandı (bitiş SOC ve eklenen kWh ile)
+- SOC eşiği aşıldı
+- Coğrafi sınıra girildi veya çıkıldı
+- Bakım aralığı yaklaşıyor
+- Yazılım güncellemesi mevcut
+- Sentry alarmı
+
+**SMTP yapılandırması** (Admin → Sistem → E-posta):
+
+| Ayar | Örnek |
+|---|---|
+| `smtp.host` | `smtp.gmail.com` |
+| `smtp.port` | `587` (STARTTLS) veya `465` (SSL) |
+| `smtp.user` | e-posta adresi |
+| `smtp.password` | parola veya uygulama parolası |
+
+Yapılandırılmamış kanallar sessizce yok sayılır — hata yok.
+
+---
+
 ## 📤 Dışa Aktarma & Yedekleme
 
-- Sürüşler, şarj oturumları, bakım defteri — CSV veya JSON
+- Sürüşler, şarj oturumları, bakım defteri — CSV, JSON veya **PDF** (seyahat günlüğü)
 - **Tam yedek** — JSON, **Admin → Veri Yönetimi** üzerinden geri yüklenebilir
 
 ---
