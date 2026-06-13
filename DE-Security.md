@@ -283,4 +283,198 @@ Sicherheitsproblem gefunden? Bitte verantwortungsvoll melden:
 
 ---
 
+## Erweiterte IT-Sicherheit für selbst gehostete Systeme
+
+Dieser Abschnitt richtet sich an alle, die eine eigene Server-Infrastruktur betreiben. Die Empfehlungen gelten unabhängig von Tesla Carview für jedes selbst gehostete System.
+
+### Container-Sicherheit (Docker)
+
+Docker-Container sind keine vollständige Sicherheitsgrenze. Folgende Maßnahmen reduzieren das Risiko:
+
+**Keine unnötigen Capabilities:**
+```yaml
+# docker-compose.yml
+services:
+  app:
+    security_opt:
+      - no-new-privileges:true  # verhindert Privilege Escalation
+    cap_drop:
+      - ALL                     # alle Linux Capabilities entfernen
+    cap_add:
+      - NET_BIND_SERVICE        # nur was wirklich gebraucht wird
+```
+
+**Docker-Socket nicht exponieren:**  
+Das Docker-Socket (`/var/run/docker.sock`) erlaubt Root-Zugriff auf den Host. Niemals in Containern einbinden die aus dem Internet erreichbar sind.
+
+**Images aktuell halten:**  
+Veraltete Base-Images (nginx, node, postgres) enthalten oft bekannte Schwachstellen (CVEs). Tools wie [Watchtower](https://containrrr.dev/watchtower/) oder [Renovate](https://docs.renovatebot.com/) automatisieren Updates.
+
+**Image-Scan in CI:**
+```yaml
+# GitHub Actions — Trivy Scan
+- uses: aquasecurity/trivy-action@master
+  with:
+    image-ref: ghcr.io/user/image:latest
+    severity: HIGH,CRITICAL
+    exit-code: '1'
+    ignore-unfixed: true
+```
+
+---
+
+### Supply-Chain-Sicherheit (npm / Dependencies)
+
+Jede externe Dependency ist ein potenzieller Angriffspunkt. Sogenannte Supply-Chain-Angriffe — bei denen ein populäres Paket kompromittiert wird — nehmen zu.
+
+**Automatische Schwachstellen-Prüfung:**
+```bash
+npm audit --audit-level=high   # lokal
+npm audit fix                  # automatisch beheben
+```
+
+**Dependabot aktivieren** (kostenlos für GitHub-Repos):
+```yaml
+# .github/dependabot.yml
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+```
+
+Dependabot öffnet automatisch Pull Requests wenn Dependencies veraltete oder unsichere Versionen haben.
+
+**Typosquatting vermeiden:**  
+Vor dem `npm install` unbekannter Pakete immer den exakten Paket-Namen prüfen. Häufige Angriffe: `coiors` statt `colors`, `nodemon2` statt `nodemon`.
+
+**`package-lock.json` committen:**  
+Die Lock-Datei fixiert genaue Versionsnummern und verhindert, dass `npm install` unbemerkt neuere (ggf. kompromittierte) Versionen installiert.
+
+---
+
+### Geheimnisverwaltung (Secrets)
+
+Secrets (API-Keys, Passwörter, Tokens) in falschen Händen sind das häufigste Einfallstor.
+
+**Was niemals in git kommt:**
+- `.env`-Dateien mit echten Credentials
+- Private SSH-Keys
+- Zertifikats-Keys
+- Datenbank-Passwörter
+
+**`.gitignore` konfigurieren:**
+```gitignore
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+secrets/
+```
+
+**Bereits commitet? Sofort handeln:**
+```bash
+# 1. Secret sofort rotieren (neuen Key generieren)
+# 2. Aus Git-History entfernen:
+git filter-repo --path .env --invert-paths
+# 3. Force Push — Warnung: ändert History!
+git push --force-with-lease
+```
+
+**Secret-Scanning aktivieren:**  
+GitHub scannt Repositories automatisch auf bekannte Secret-Muster und warnt. Für zusätzliche Sicherheit [Gitleaks](https://github.com/gitleaks/gitleaks) als Pre-Commit-Hook oder CI-Schritt einsetzen:
+```yaml
+- uses: gitleaks/gitleaks-action@v2
+  env:
+    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+---
+
+### DSGVO-konforme Datenhaltung
+
+Wer personenbezogene Daten verarbeitet (auch für eigene Fahrzeuge), sollte diese Grundsätze beachten:
+
+| Grundsatz | Umsetzung |
+|---|---|
+| Datensparsamkeit | Nur das speichern was wirklich gebraucht wird |
+| Speicherbegrenzung | Automatische Löschung alter Daten (z.B. Logs nach 30 Tagen) |
+| Integrität & Vertraulichkeit | Verschlüsselung at-rest und in-transit |
+| Löschkonzept | Klare Prozesse für Datenlöschung auf Anfrage |
+
+**Log-Rotation einrichten:**
+```bash
+# /etc/logrotate.d/app
+/var/log/app/*.log {
+    daily
+    rotate 30          # 30 Tage aufbewahren
+    compress
+    missingok
+    notifempty
+}
+```
+
+**Backup-Verschlüsselung:**
+```bash
+# Backup mit AES-256 verschlüsseln
+openssl enc -aes-256-cbc -pbkdf2 \
+    -k "$BACKUP_KEY" \
+    -in backup.json \
+    -out backup.json.enc
+
+# Entschlüsseln
+openssl enc -d -aes-256-cbc -pbkdf2 \
+    -k "$BACKUP_KEY" \
+    -in backup.json.enc \
+    -out backup.json
+```
+
+Den Schlüssel getrennt vom Backup aufbewahren (z.B. Passwort-Manager).
+
+---
+
+### Monitoring & Incident Response
+
+**Was überwacht werden sollte:**
+- Fehlgeschlagene Login-Versuche (Spike = Brute-Force-Angriff)
+- Ungewöhnliche Zugriffszeiten (3 Uhr nachts?)
+- Disk-Auslastung (> 80% = Problem kommt)
+- Container-Crashes / Restarts
+- TLS-Zertifikat-Ablauf (> 14 Tage Puffer halten)
+
+**Einfaches HTTP-Monitoring:**
+```bash
+# Health-Endpunkt alle 5 Minuten prüfen
+*/5 * * * * curl -sf https://deine-app.de/api/health || \
+  curl -X POST "$WEBHOOK_URL" -d '{"text":"App down!"}'
+```
+
+**Im Ernstfall (Breach-Verdacht):**
+1. Sofort: Alle Sessions invalidieren (alle Refresh-Tokens löschen)
+2. Sofort: Passwörter aller Nutzer zurücksetzen
+3. Sofort: Tesla OAuth-Token widerrufen (in Tesla-App: Drittanbieter-Zugriff entziehen)
+4. Analyse: Audit-Log der letzten 24h prüfen
+5. Danach: Ursache finden und schließen
+
+---
+
+### Härtungs-Checkliste für selbst gehostete Apps
+
+- [ ] HTTPS mit gültigem Zertifikat, HSTS aktiviert
+- [ ] SSH nur per Key, kein Passwort-Login
+- [ ] Firewall: nur notwendige Ports offen
+- [ ] Fail2ban oder ähnlicher Brute-Force-Schutz
+- [ ] OS und Container-Images automatisch aktuell halten
+- [ ] Secrets nicht in git, `.gitignore` vollständig
+- [ ] Secret-Scanning in CI (Gitleaks o.ä.)
+- [ ] Dependency-Scanning (npm audit / Dependabot)
+- [ ] Log-Rotation konfiguriert (max. 30–90 Tage)
+- [ ] Backups existieren, verschlüsselt, regelmäßig getestet
+- [ ] Monitoring mit Alert bei Ausfall
+- [ ] Incident-Response-Plan existiert (auch wenn es nur eine Notiz ist)
+
+---
+
 *Dieses Wiki wird automatisch aus dem Repository generiert. Zuletzt aktualisiert: siehe [Commits](https://github.com/KnevS/Tesla-Carview/commits/main).*
