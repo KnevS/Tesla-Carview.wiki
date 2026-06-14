@@ -285,6 +285,7 @@ Tesla Carview sends notifications **in parallel through all configured channels*
 - Service interval due soon
 - Software update available
 - Sentry alarm
+- **Weekly trip summary** (every Monday 07:00 local): km of the week, energy, charging cost, comparison to previous week
 
 **SMTP configuration** (Admin → System → Email):
 
@@ -296,6 +297,25 @@ Tesla Carview sends notifications **in parallel through all configured channels*
 | `smtp.password` | password or app password |
 
 Unconfigured channels are silently ignored — no error, just no message.
+
+---
+
+## 🌱 CO₂ Balance
+
+Dedicated page under **CO₂ Balance** in the main menu.
+
+Calculates CO₂ saved vs. an equivalent ICE vehicle based on your real trip data:
+
+| Reference | Value |
+|---|---|
+| German grid mix (UBA 2024) | 363 g CO₂/kWh |
+| Reference ICE vehicle | 6.5 l gasoline/100 km → ~154 g CO₂/km |
+
+**Periods:** 30, 90 or 365 days (toggle).
+
+**Tangible comparisons:** how many trees absorb that much CO₂ per year? How many round-trips Frankfurt–Mallorca by plane?
+
+All underlying assumptions are expandable directly in the UI — no black box.
 
 ---
 

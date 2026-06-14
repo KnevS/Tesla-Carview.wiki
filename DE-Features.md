@@ -276,6 +276,7 @@ Tesla Carview sendet Benachrichtigungen **parallel über alle konfigurierten Kan
 - Wartungsintervall demnächst fällig
 - Software-Update verfügbar
 - Sentry-Wächter-Alarm
+- **Wöchentlicher Fahr-Report** (jeden Montag 07:00 Uhr): km der Woche, Verbrauch, Ladekosten, Vergleich zur Vorwoche
 
 **SMTP-Konfiguration** (Admin → System → E-Mail-Versand):
 
@@ -287,6 +288,25 @@ Tesla Carview sendet Benachrichtigungen **parallel über alle konfigurierten Kan
 | `smtp.password` | Passwort oder App-Passwort |
 
 Nicht konfigurierte Kanäle werden still ignoriert — kein Fehler, nur keine Nachricht.
+
+---
+
+## 🌱 CO₂-Bilanz
+
+Eigenständige Seite unter **CO₂-Bilanz** im Hauptmenü.
+
+Berechnet das eingesparte CO₂ gegenüber einem fiktiven Verbrenner anhand deiner echten Fahrt-Daten:
+
+| Vergleichsbasis | Wert |
+|---|---|
+| Stromnetz DE (UBA 2024) | 363 g CO₂/kWh |
+| Referenz-Verbrenner | 6,5 l Benzin/100 km → ~154 g CO₂/km |
+
+**Zeiträume:** 30, 90 oder 365 Tage (umschaltbar).
+
+**Anschauliche Vergleiche:** Wie viele Bäume binden so viel CO₂ pro Jahr? Wie viele Hin- und Rückflüge Frankfurt–Mallorca?
+
+Die zugrundeliegenden Annahmen sind direkt im UI ausklappbar — keine Black Box.
 
 ---
 
