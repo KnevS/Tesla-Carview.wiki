@@ -215,6 +215,7 @@ Tesla Carview envía notificaciones **en paralelo a todos los canales configurad
 - Intervalo de mantenimiento próximo
 - Actualización de software disponible
 - Alarma Sentry
+- **Resumen semanal** (cada lunes 07:00 hora local): km de la semana, energía, costes de carga, comparación con la semana anterior
 
 **Configuración SMTP** (Admin → Sistema → Email):
 
@@ -226,6 +227,25 @@ Tesla Carview envía notificaciones **en paralelo a todos los canales configurad
 | `smtp.password` | contraseña o contraseña de aplicación |
 
 Canales no configurados se ignoran silenciosamente — sin error.
+
+---
+
+## 🌱 Balance CO₂
+
+Página dedicada bajo **Balance CO₂** en el menú principal.
+
+Calcula el CO₂ ahorrado vs. un vehículo de combustión equivalente a partir de tus datos reales de viajes:
+
+| Referencia | Valor |
+|---|---|
+| Red alemana (UBA 2024) | 363 g CO₂/kWh |
+| Vehículo de combustión ref. | 6,5 l gasolina/100 km → ~154 g CO₂/km |
+
+**Períodos:** 30, 90 o 365 días (conmutables).
+
+**Comparaciones tangibles:** ¿cuántos árboles absorben ese CO₂ por año? ¿Cuántos vuelos ida y vuelta Fráncfort–Mallorca?
+
+Todas las suposiciones están desplegables directamente en la UI — sin caja negra.
 
 ---
 

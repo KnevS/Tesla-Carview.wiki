@@ -215,6 +215,7 @@ Tesla Carview bildirimleri **yapılandırılmış tüm kanallar üzerinden paral
 - Bakım aralığı yaklaşıyor
 - Yazılım güncellemesi mevcut
 - Sentry alarmı
+- **Haftalık özet** (her Pazartesi 07:00 yerel saat): haftanın km'si, enerji, şarj maliyeti, önceki haftayla karşılaştırma
 
 **SMTP yapılandırması** (Admin → Sistem → E-posta):
 
@@ -226,6 +227,25 @@ Tesla Carview bildirimleri **yapılandırılmış tüm kanallar üzerinden paral
 | `smtp.password` | parola veya uygulama parolası |
 
 Yapılandırılmamış kanallar sessizce yok sayılır — hata yok.
+
+---
+
+## 🌱 CO₂ Bilançosu
+
+Ana menüde **CO₂ Bilançosu** altında özel sayfa.
+
+Gerçek sürüş verilerinize göre eşdeğer benzinli araca kıyasla kazanılan CO₂'yi hesaplar:
+
+| Referans | Değer |
+|---|---|
+| Alman şebekesi (UBA 2024) | 363 g CO₂/kWh |
+| Referans benzinli araç | 6,5 l benzin/100 km → ~154 g CO₂/km |
+
+**Dönemler:** 30, 90 veya 365 gün (değiştirilebilir).
+
+**Somut karşılaştırmalar:** yılda bu kadar CO₂'yi kaç ağaç emer? Kaç gidiş-dönüş Frankfurt–Mallorca uçuşu?
+
+Tüm varsayımlar doğrudan arayüzde açılabilir — kara kutu yok.
 
 ---
 
