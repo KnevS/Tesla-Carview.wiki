@@ -98,23 +98,6 @@ Luego reinicia:
 docker compose -f /opt/tesla-carview/docker-compose.prod.yml up -d
 ```
 
-> 💡 **Nuevo en la v3.23.5 — registro de socio con 1 clic.** Antes había
-> que registrar la app con Tesla una vez a mano usando `curl`
-> (`POST /api/1/partner_accounts`) — requisito para desbloquear Fleet
-> Telemetry (GPS en vivo). Ahora lo hace el asistente de configuración:
-> introduce Client ID + Secret, confirma una vez el dominio mostrado y haz
-> clic en **«🔑 Registrar con Tesla ahora»** (o simplemente «Siguiente»).
-> TeslaView obtiene en segundo plano un token `client_credentials` y
-> registra la app.
->
-> **Higiene de seguridad:** el Client Secret nunca sale del servidor
-> (almacenado cifrado, enviado solo al endpoint de tokens de Tesla — nunca
-> al navegador). El dominio registrado no es de libre elección: siempre es
-> el dominio de operación (`FRONTEND_URL`), que Tesla verifica de todos
-> modos mediante la clave pública en
-> `/.well-known/appspecific/com.tesla.3p.public-key.pem`. Solo para
-> administradores e idempotente.
-
 ---
 
 ## Paso 5: Conectar tu cuenta Tesla

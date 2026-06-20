@@ -98,22 +98,6 @@ Sonra yeniden başlat:
 docker compose -f /opt/tesla-carview/docker-compose.prod.yml up -d
 ```
 
-> 💡 **v3.23.5'te yeni — tek tıkla iş ortağı kaydı.** Önceden uygulamayı
-> Tesla'ya bir kez elle `curl` ile kaydetmeniz gerekiyordu
-> (`POST /api/1/partner_accounts`) — Fleet Telemetry (canlı GPS) kilidini
-> açmanın ön koşuluydu. Bunu artık kurulum sihirbazı yapıyor: Client ID +
-> Secret girin, gösterilen alan adını bir kez onaylayın ve **«🔑 Şimdi
-> Tesla'ya kaydet»** düğmesine tıklayın (ya da yalnızca «İleri»). TeslaView
-> arka planda bir `client_credentials` belirteci alır ve uygulamayı
-> kaydeder.
->
-> **Güvenlik hijyeni:** Client Secret sunucudan asla ayrılmaz (şifreli
-> saklanır, yalnızca Tesla'nın belirteç uç noktasına gönderilir — asla
-> tarayıcıya değil). Kayıtlı alan adı serbestçe seçilemez: her zaman işletim
-> alan adıdır (`FRONTEND_URL`); Tesla bunu zaten
-> `/.well-known/appspecific/com.tesla.3p.public-key.pem` adresindeki açık
-> anahtarla doğrular. Yalnızca yöneticiler ve idempotent.
-
 ---
 
 ## Adım 5: Tesla hesabını bağla

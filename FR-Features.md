@@ -29,7 +29,7 @@ Tesla Carview couvre l'ensemble du cycle de vie de votre Tesla — du suivi de c
 | 🎮 Contrôle | Climatisation, serrures, recharge, OTA, recharge programmée |
 | 📝 Carnet d'entretien | Historique maintenance, intervalles, rappels push |
 | 💬 Grok Chat | Assistant IA xAI avec contexte véhicule |
-| 📤 Export | CSV, JSON, **carnet de bord PDF**, factures PDF, sauvegarde complète |
+| 📤 Export | CSV, JSON, factures PDF, sauvegarde complète |
 | 🔐 Sécurité | Passkeys, MFA (TOTP), QR-SSO pour le navigateur Tesla |
 | 🌍 Multilingue | DE · EN · FR · ES · TR · EL |
 | 📱 PWA | Installable sur l'écran d'accueil, shell hors ligne |
@@ -215,60 +215,9 @@ Installez Tesla Carview sur votre écran d'accueil :
 
 ---
 
-## 🔔 Notifications (Web Push · Telegram · E-mail)
-
-Tesla Carview envoie les notifications **en parallèle sur tous les canaux configurés** :
-
-| Canal | Condition |
-|---|---|
-| **Web Push** | Autorisation navigateur (Paramètres → Notifications) |
-| **Telegram** | Lier le bot avec `/start` (Paramètres → Telegram) |
-| **E-mail** | Configurer SMTP dans Admin → Système |
-
-**Déclencheurs :**
-- Recharge terminée (SOC final et kWh ajoutés)
-- Seuil de SOC franchi
-- Geofence entrée ou quittée
-- Intervalle de maintenance proche
-- Mise à jour logicielle disponible
-- Alarme Sentry
-- **Rapport hebdomadaire** (chaque lundi 07:00 heure locale) : km de la semaine, énergie, coûts de recharge, comparaison avec la semaine précédente
-
-**Configuration SMTP** (Admin → Système → E-mail) :
-
-| Paramètre | Exemple |
-|---|---|
-| `smtp.host` | `smtp.gmail.com` |
-| `smtp.port` | `587` (STARTTLS) ou `465` (SSL) |
-| `smtp.user` | adresse e-mail |
-| `smtp.password` | mot de passe ou mot de passe d'application |
-
-Les canaux non configurés sont silencieusement ignorés — pas d'erreur.
-
----
-
-## 🌱 Bilan CO₂
-
-Page dédiée sous **Bilan CO₂** dans le menu principal.
-
-Calcule le CO₂ économisé par rapport à un véhicule thermique équivalent à partir de vos données de trajets réelles :
-
-| Référence | Valeur |
-|---|---|
-| Réseau allemand (UBA 2024) | 363 g CO₂/kWh |
-| Véhicule thermique de référence | 6,5 l essence/100 km → ~154 g CO₂/km |
-
-**Périodes :** 30, 90 ou 365 jours (commutables).
-
-**Comparaisons concrètes :** combien d'arbres absorbent autant de CO₂ par an ? Combien d'allers-retours Francfort–Majorque en avion ?
-
-Toutes les hypothèses sont consultables directement dans l'interface — pas de boîte noire.
-
----
-
 ## 📤 Export & Sauvegarde
 
-- Trajets, sessions de recharge, carnet d'entretien — CSV, JSON ou **PDF** (carnet de bord)
+- Trajets, sessions de recharge, carnet d'entretien — CSV ou JSON
 - **Sauvegarde complète** — JSON restaurable via **Admin → Gestion des données**
 
 ---

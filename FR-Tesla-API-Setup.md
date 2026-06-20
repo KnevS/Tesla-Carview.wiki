@@ -98,23 +98,6 @@ Puis redémarrez :
 docker compose -f /opt/tesla-carview/docker-compose.prod.yml up -d
 ```
 
-> 💡 **Nouveau dans la v3.23.5 — enregistrement partenaire en 1 clic.**
-> Auparavant, il fallait enregistrer l'application chez Tesla une fois à la
-> main avec `curl` (`POST /api/1/partner_accounts`) — condition préalable
-> pour débloquer Fleet Telemetry (GPS en direct). L'assistant de
-> configuration s'en charge désormais : saisissez Client ID + Secret,
-> confirmez une fois le domaine affiché et cliquez sur **« 🔑 Enregistrer
-> chez Tesla maintenant »** (ou simplement « Suivant »). TeslaView obtient
-> en arrière-plan un jeton `client_credentials` et enregistre l'application.
->
-> **Hygiène de sécurité :** le Client Secret ne quitte jamais le serveur
-> (stocké chiffré, envoyé uniquement au point de terminaison de jetons de
-> Tesla — jamais au navigateur). Le domaine enregistré n'est pas librement
-> modifiable : c'est toujours le domaine d'exploitation (`FRONTEND_URL`),
-> que Tesla vérifie de toute façon via la clé publique sur
-> `/.well-known/appspecific/com.tesla.3p.public-key.pem`. Réservé aux
-> administrateurs et idempotent.
-
 ---
 
 ## Étape 5 : Connecter votre compte Tesla

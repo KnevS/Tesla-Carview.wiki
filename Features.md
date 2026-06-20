@@ -29,7 +29,7 @@ Tesla Carview covers the full lifecycle of your Tesla — from tracking every tr
 | 🎮 Vehicle Control | Climate, locks, charging, OTA, scheduled charging |
 | 📝 Service Logbook | Maintenance records, intervals, push reminders |
 | 💬 Grok Chat | xAI-powered AI assistant with vehicle context |
-| 📤 Export | CSV, JSON, **PDF trip log**, PDF invoices, full backup |
+| 📤 Export | CSV, JSON, PDF invoices, full backup |
 | 🔐 Security | Passkeys, MFA (TOTP), QR-SSO for Tesla browser |
 | 🌍 Multi-Language | DE · EN · FR · ES · TR · EL |
 | 📱 PWA | Installable on home screen, offline shell |
@@ -268,54 +268,14 @@ The installed PWA caches the app shell, works offline for cached pages, and rece
 
 ---
 
-## 🔔 Notifications (Web Push · Telegram · Email)
+## 🔔 Push Notifications
 
-Tesla Carview sends notifications **in parallel through all configured channels**:
+Get notified when:
+- Charging is complete
+- A service interval is approaching
+- A software update is available
 
-| Channel | Requirement |
-|---|---|
-| **Web Push** | Grant browser permission (Settings → Notifications) |
-| **Telegram** | Link bot with `/start` (Settings → Telegram) |
-| **Email** | Configure SMTP in Admin → System |
-
-**Trigger events:**
-- Charging complete (including end SOC and kWh added)
-- SOC threshold crossed (above/below)
-- Geofence entered or left
-- Service interval due soon
-- Software update available
-- Sentry alarm
-- **Weekly trip summary** (every Monday 07:00 local): km of the week, energy, charging cost, comparison to previous week
-
-**SMTP configuration** (Admin → System → Email):
-
-| Setting | Example |
-|---|---|
-| `smtp.host` | `smtp.gmail.com` |
-| `smtp.port` | `587` (STARTTLS) or `465` (SSL) |
-| `smtp.user` | email address |
-| `smtp.password` | password or app password |
-
-Unconfigured channels are silently ignored — no error, just no message.
-
----
-
-## 🌱 CO₂ Balance
-
-Dedicated page under **CO₂ Balance** in the main menu.
-
-Calculates CO₂ saved vs. an equivalent ICE vehicle based on your real trip data:
-
-| Reference | Value |
-|---|---|
-| German grid mix (UBA 2024) | 363 g CO₂/kWh |
-| Reference ICE vehicle | 6.5 l gasoline/100 km → ~154 g CO₂/km |
-
-**Periods:** 30, 90 or 365 days (toggle).
-
-**Tangible comparisons:** how many trees absorb that much CO₂ per year? How many round-trips Frankfurt–Mallorca by plane?
-
-All underlying assumptions are expandable directly in the UI — no black box.
+**Setup:** Settings → Push Notifications → Enable.
 
 ---
 

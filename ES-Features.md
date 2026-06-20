@@ -29,7 +29,7 @@ Tesla Carview cubre todo el ciclo de vida de tu Tesla — desde el seguimiento d
 | 🎮 Control | Clima, cerraduras, carga, OTA, carga programada |
 | 📝 Libro de mantenimiento | Registros, intervalos, recordatorios push |
 | 💬 Grok Chat | Asistente IA xAI con contexto del vehículo |
-| 📤 Exportar | CSV, JSON, **libro de viajes PDF**, facturas PDF, copia de seguridad completa |
+| 📤 Exportar | CSV, JSON, facturas PDF, copia de seguridad completa |
 | 🔐 Seguridad | Passkeys, MFA (TOTP), QR-SSO para el navegador Tesla |
 | 🌍 Multilingüe | DE · EN · FR · ES · TR · EL |
 | 📱 PWA | Instalable en la pantalla de inicio, shell sin conexión |
@@ -198,60 +198,9 @@ Instala Tesla Carview en tu pantalla de inicio:
 
 ---
 
-## 🔔 Notificaciones (Web Push · Telegram · Email)
-
-Tesla Carview envía notificaciones **en paralelo a todos los canales configurados**:
-
-| Canal | Requisito |
-|---|---|
-| **Web Push** | Permiso del navegador (Ajustes → Notificaciones) |
-| **Telegram** | Vincular bot con `/start` (Ajustes → Telegram) |
-| **Email** | Configurar SMTP en Admin → Sistema |
-
-**Eventos disparadores:**
-- Carga completada (con SOC final y kWh añadidos)
-- Umbral SOC superado
-- Geocerca entrada o abandonada
-- Intervalo de mantenimiento próximo
-- Actualización de software disponible
-- Alarma Sentry
-- **Resumen semanal** (cada lunes 07:00 hora local): km de la semana, energía, costes de carga, comparación con la semana anterior
-
-**Configuración SMTP** (Admin → Sistema → Email):
-
-| Ajuste | Ejemplo |
-|---|---|
-| `smtp.host` | `smtp.gmail.com` |
-| `smtp.port` | `587` (STARTTLS) o `465` (SSL) |
-| `smtp.user` | dirección de email |
-| `smtp.password` | contraseña o contraseña de aplicación |
-
-Canales no configurados se ignoran silenciosamente — sin error.
-
----
-
-## 🌱 Balance CO₂
-
-Página dedicada bajo **Balance CO₂** en el menú principal.
-
-Calcula el CO₂ ahorrado vs. un vehículo de combustión equivalente a partir de tus datos reales de viajes:
-
-| Referencia | Valor |
-|---|---|
-| Red alemana (UBA 2024) | 363 g CO₂/kWh |
-| Vehículo de combustión ref. | 6,5 l gasolina/100 km → ~154 g CO₂/km |
-
-**Períodos:** 30, 90 o 365 días (conmutables).
-
-**Comparaciones tangibles:** ¿cuántos árboles absorben ese CO₂ por año? ¿Cuántos vuelos ida y vuelta Fráncfort–Mallorca?
-
-Todas las suposiciones están desplegables directamente en la UI — sin caja negra.
-
----
-
 ## 📤 Exportar & Copia de seguridad
 
-- Viajes, sesiones de carga, libro de mantenimiento — CSV, JSON o **PDF** (libro de viajes)
+- Viajes, sesiones de carga, libro de mantenimiento — CSV o JSON
 - **Copia de seguridad completa** — JSON restaurable via **Admin → Gestión de datos**
 
 ---
