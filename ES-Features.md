@@ -48,6 +48,8 @@ El panel es tu vista central:
 
 El panel es totalmente personalizable en **Configuración → Iniciar asistente**.
 
+**Perspectivas semanales proactivas (v3.30)** — Tarjeta del panel «Tu semana» con indicaciones en texto claro: kilometraje, consumo frente al promedio de 90 días (incl. motivo por frío), coste de carga y anomalías abiertas. Pura estadística; opcionalmente refinable con un LLM local (Ollama).
+
 ---
 
 ## 🚗 Viajes (Diario de viajes)
@@ -81,6 +83,8 @@ Define tus puntos habituales en **Configuración → Ubicaciones de carga**.
 
 Genera facturas PDF para reembolso (**Facturación → Crear factura**) — completamente del lado del cliente. Las funciones de facturación son exclusivas para **coches de empresa**.
 
+**Progreso por sesión, coste por ubicación y franjas baratas (v3.24–v3.26)** — Cada sesión muestra con «📈 Ver progreso» su curva de potencia/estado de carga y las cifras clave, más una estimación del consumo de red. La sección «Coste por ubicación» agrega por lugar (cargas, kWh, coste total, precio medio €/kWh). Con un proveedor de precios conectado (aWattar/Tibber) en Ajustes → Tarifa, «Mejores franjas de carga» muestra el precio actual y la mejor franja de 4 h/8 h de las próximas 24 h. Estadística pura.
+
 ---
 
 ### Validación OwnTracks (v3.11.0)
@@ -109,6 +113,8 @@ Seis secciones en `/battery`, **totalmente local y solo estadística** (sin IA, 
 - **Alertas Companion** — anomalías persistentes con notificación push única y acciones «Marcar como vista / Descartar»
 - **Sugerencia de preacondicionamiento** — push cuando se espera temperatura <5 °C o >30 °C a su hora habitual de salida, aprendida de los últimos 30 días
 
+**Salud y pronóstico (v3.27) · aviso de tendencia de drenaje en reposo (v3.28)** — Proyección lineal de la autonomía normalizada al 100 % con banda de confianza (degradación anual, autonomía en 3 años, tiempo hasta el 80 %), más un aviso de consumo en reposo ante un aumento sostenido de la descarga fantasma. Estadística pura, sin IA.
+
 Fuentes: `battery_snapshots`, `trips`, `charging_sessions`, más una llamada Open-Meteo única para preacondicionamiento. Persistencia en `battery_anomalies` y `precondition_suggestions` con restricciones UNIQUE (idempotente). El motor Companion se ejecuta cada noche + cada 6 horas.
 
 ---
@@ -125,6 +131,8 @@ Planifica rutas con antelación y envíalas directamente a la navegación del Te
 - **Enviar al Tesla** — un toque envía el destino a la navegación del vehículo
 - **Guardar rutas** — rutas favoritas para acceso rápido
 - **Alternativa ABRP** — enlace opcional a A Better Route Planner
+
+**Autonomía personal en lugar del WLTP (v3.29)** — El estado de carga a la llegada se calcula a partir de tu consumo real dependiente de la temperatura, con banda de confianza y aviso «podría quedar justo». Estadística pura.
 
 ---
 
@@ -143,6 +151,8 @@ Documenta todos los eventos de mantenimiento: fecha, categoría, coste, kilometr
 
 Configura intervalos recurrentes en **Configuración → Intervalos de mantenimiento**. Se envían notificaciones push 30 días y 1 000 km antes de cada vencimiento.
 
+**Pronóstico predictivo de vencimiento + perspectiva de costes a 12 meses (v3.31)** — Para los intervalos en km, TeslaView proyecta según tu kilometraje cuándo vencerán; el panel TCO muestra además una previsión de costes a 12 meses. Estadística pura.
+
 ---
 
 ## 💬 Grok Chat (Asistente IA)
@@ -153,6 +163,12 @@ Haz preguntas sobre tus datos Tesla en lenguaje natural, impulsado por xAI Grok:
 - Las solicitudes van por el backend — nunca directamente a xAI
 
 > Requiere `XAI_API_KEY` en `.env`. Obtén una clave en [console.x.ai](https://console.x.ai).
+
+---
+
+## 🛡️ Autodiagnóstico operativo (v3.32)
+
+Bajo demanda y cada semana, Tesla Carview verifica la seguridad y la integridad de las copias (cobertura MFA, clave de cifrado, integridad SQLite, vigencia e integridad de la última copia) y las presenta como informe tipo semáforo. Diagnóstico puro.
 
 ---
 

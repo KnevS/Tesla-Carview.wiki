@@ -38,6 +38,8 @@ Tesla Carview covers the full lifecycle of your Tesla — from tracking every tr
 
 ## 📊 Dashboard
 
+**Proactive weekly insights (v3.30)** — Dashboard card "Your week" with plain-text hints: mileage, consumption vs. 90-day average (incl. a cold-weather reason), charging cost and open anomalies. Pure statistics; optional local LLM polish (Ollama) can be added.
+
 The dashboard is your central overview, showing:
 - **Live vehicle status** — battery level, range, location, charging state
 - **Recent trips** — last 5 trips with distance and consumption
@@ -101,6 +103,9 @@ Available for **all vehicles** — configure per vehicle in **Settings → Vehic
 ### Cost calculation & PDF invoice
 Generate PDF invoices for reimbursement (**Billing → Generate Invoice**). Select date range, include/exclude sessions — fully client-side. Billing features are available for **company car** vehicles only.
 
+### Charge timeline, cost by location & cheapest windows (v3.24–v3.26)
+Every session opens a **charge timeline** ("📈 View timeline") showing the power and state-of-charge curve over time plus key figures (duration, kWh added, avg/peak power, cost) and a labelled estimate of grid draw and charging loss (efficiency assumed per charger type). A **"Cost by location"** breakdown sums charges, kWh, total cost and average €/kWh per location, with a home/away marker. When an electricity-price provider (aWattar/Tibber) is connected under **Settings → Tariff**, **"Cheapest charging windows"** shows the current price plus the cheapest 4- and 8-hour window over the next 24 hours on an hourly grid.
+
 ---
 
 ## 🔋 Battery — Health dashboard (Companion)
@@ -112,7 +117,8 @@ Six sections on `/battery`, **fully local and statistics-only** (no AI, no cloud
 - Degradation (first vs. last measurement, colour-coded)
 - Charging curve (SOC-band aggregate + scatter kW vs. start SOC)
 - Efficiency vs. outside temperature (kWh/100 km in 5 °C buckets)
-- Phantom drain (SOC loss per hour while parked, filtered around trips/charges)
+- Phantom drain (SOC loss per hour while parked, filtered around trips/charges) — with a **trend warning (v3.28)** when the last 7 days' median stays above the prior 30 days (or is sustained above 0.8 %/h)
+- **Health & forecast (v3.27)** — linear projection of the range normalised to 100 % SoC with a 95 % confidence band: degradation rate (%/year and km/year), projected range in 3 years and estimated time until 80 % of the starting value; appears from 14 measurement days. Statistics only, no AI
 - Anomalies (live: SOC/range jumps, efficiency outliers)
 
 **Phase 2 (from v3.7.0):**
@@ -145,6 +151,8 @@ Plan routes before you drive and send them directly to your Tesla's navigation:
 - **Speed camera overlay** — radar/camera warnings from OpenStreetMap (legal note shown)
 - **Tile proxy** — all map tiles served through backend proxy (no CSP blocks, no rate limits)
 
+**Personal range instead of WLTP (v3.29):** the projected arrival SoC is derived from your own, temperature-dependent consumption (from your trip history) rather than the WLTP range. When the destination temperature is known from the weather, only trips within a ±7 °C window are used. It also shows a confidence band (expected variation of individual trips), the data basis (consumption at the destination temperature or your average) and a "could get tight" warning when the band reaches into the critical zone. Statistics only, no AI; without enough trips it falls back to the previous WLTP estimate.
+
 ---
 
 ## 🎮 Vehicle Control
@@ -173,6 +181,9 @@ Log all maintenance events:
 
 ### Service intervals & reminders
 Configure recurring intervals (**Settings → Service Intervals**). The app sends Web Push notifications 30 days before and 1 000 km before each interval. The dashboard shows upcoming services as a preview card.
+
+### Predictive due-date forecast & cost outlook (v3.31)
+For km-based intervals, TeslaView projects from your actual mileage (average km/day over the last 90 days) when the interval is likely due ("≈ in ~6 weeks"); the MOT/TÜV date runs as a regular time interval with its countdown. In the TCO cockpit, a **12-month cost outlook** shows expected maintenance, electricity, insurance and tax costs for the next 12 months (projected from the last 12). Pure statistics.
 
 ---
 
@@ -206,6 +217,12 @@ The Tesla in-car browser cannot use Face ID or hardware keys. The QR login flow 
 
 ### Password
 Standard username/password authentication with bcrypt hashing. Admins can generate reset tokens for users.
+
+---
+
+## 🛡️ Operational self-check (v3.32)
+
+On **Run now** — and automatically every week in the nightly maintenance run — TeslaView verifies security and backup integrity: MFA coverage, encryption key, critical secrets, audit-log activity, SQLite database integrity, plus the recency and contents of the last backup (file readable, all tables present). Each check gets a traffic light and findings are also written to the audit log. Pure diagnostics.
 
 ---
 

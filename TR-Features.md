@@ -45,6 +45,8 @@ Tesla Carview, Tesla'nızın tüm yaşam döngüsünü kapsar — her sürüşü
 - **Bakım aralıkları** — muayene, yağ, fren sıvısı vb. hatırlatıcılar
 - **Sistem sağlığı** — Tesla API durumu, Fleet Telemetry, veritabanı boyutu
 
+**Proaktif haftalık içgörüler (v3.30):** panodaki «Haftanız» kartı, düz metin ipuçlarıyla: kat edilen yol, 90 günlük ortalamaya kıyasla tüketim (soğuk hava gerekçesi dahil), şarj maliyeti ve açık anormallikler. Salt istatistik; isteğe bağlı yerel LLM (Ollama) ile zenginleştirilebilir.
+
 **Ayarlar → Sihirbazı Başlat** üzerinden tamamen özelleştirilebilir.
 
 ---
@@ -79,6 +81,9 @@ Tüm şarj oturumları otomatik kayıt:
 
 Geri ödeme için PDF fatura (**Faturalama → Fatura Oluştur**) — tamamen istemci tarafında. Faturalandırma özellikleri yalnızca **şirket araçları** içindir.
 
+### Oturum geçmişi, konuma göre maliyet ve en uygun zamanlar (v3.24–v3.26)
+Her oturum « 📈 Seyri görüntüle » ile güç/şarj durumu eğrisini, temel değerleri ve tahmini şebeke tüketimini gösterir. « Konuma göre maliyet » bölümü şarjları konuma göre toplar (şarj sayısı, kWh, toplam maliyet, ort. €/kWh). Ayarlar → Tarife altında bir fiyat sağlayıcısı (aWattar/Tibber) bağlıysa « En uygun şarj zamanları » güncel fiyatı ve önümüzdeki 24 saatin en iyi 4 sa/8 sa aralığını gösterir. Saf istatistik.
+
 ---
 
 ### OwnTracks doğrulama (v3.11.0)
@@ -107,6 +112,8 @@ Adım adım kurulum kılavuzda `{#owntracks-validation}` altında.
 - **Companion uyarıları** — kalıcı anomaliler, olay başına bir push bildirimi ve "Görüldü olarak işaretle / Kapat" eylemleri
 - **Ön iklimlendirme önerisi** — tipik kalkış saatinizde <5 °C veya >30 °C beklendiğinde push (son 30 günden öğrenilir)
 
+**Sağlık ve tahmin (v3.27) + bekleme boşalma trend uyarısı (v3.28):** %100 SoC'ye normalize edilmiş menzilin güven bandıyla doğrusal projeksiyonu — yıllık yıpranma, 3 yıl içindeki menzil ve %80'e kalan süre. Ayrıca park (hayalet) boşalması kalıcı olarak artarsa bir uyarı verilir. Saf istatistik, yapay zeka yok.
+
 Kaynaklar: `battery_snapshots`, `trips`, `charging_sessions`, artı ön iklimlendirme için tek bir Open-Meteo çağrısı. UNIQUE kısıtlarıyla (idempotent) `battery_anomalies` ve `precondition_suggestions` tablolarında kalıcılık. Companion motoru gecelik + her 6 saatte bir çalışır.
 
 ---
@@ -124,6 +131,8 @@ Sürüşlerinizi önceden planlayın ve doğrudan Tesla navigasyonuna gönderin:
 - **Rota kaydetme** — sık kullanılan rotalar için hızlı erişim
 - **ABRP yedeği** — A Better Route Planner'a isteğe bağlı bağlantı
 
+**WLTP yerine kişisel menzil (v3.29):** tahmini varış şarj durumu, WLTP değeri yerine sıcaklığa bağlı gerçek tüketiminize göre hesaplanır; bir güven bandı ve « sınırlı olabilir » uyarısıyla birlikte. Saf istatistik.
+
 ---
 
 ## 🎮 Araç Kontrolü
@@ -140,6 +149,8 @@ Sürüşlerinizi önceden planlayın ve doğrudan Tesla navigasyonuna gönderin:
 Tüm bakım olaylarını belgeleyin: tarih, kategori, maliyet, kilometre, servis adı.
 
 **Ayarlar → Bakım Aralıkları** altında tekrarlayan aralıklar yapılandırın. Her vadeden 30 gün ve 1 000 km önce push bildirimleri gönderilir.
+
+**Öngörücü bakım vade tahmini ve 12 aylık maliyet öngörüsü (v3.31):** km aralıkları için TeslaView, kilometrenize göre aralığın ne zaman dolacağını tahmin eder; TCO panosu ayrıca önümüzdeki 12 ayın beklenen maliyet öngörüsünü (TCO) gösterir. Saf istatistik.
 
 ---
 
@@ -169,6 +180,12 @@ Herhangi bir doğrulayıcı uygulamayla iki faktörlü kimlik doğrulama.
 2. Telefonunuzla tarayın
 3. Telefon passkey/Face ID ile kimlik doğrulaması yapın
 4. Tesla tarayıcı oturumu otomatik açılır
+
+---
+
+## 🛡️ Operasyonel öz-denetim (v3.32)
+
+İstek üzerine ve her hafta TeslaView, güvenliği ve yedek bütünlüğünü denetler (MFA kapsamı, şifreleme anahtarı, SQLite bütünlüğü, son yedeğin güncelliği ve bütünlüğü) — sonuç bir trafik ışığı raporu olarak sunulur. Saf tanılama.
 
 ---
 

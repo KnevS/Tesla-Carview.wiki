@@ -1,6 +1,6 @@
 # Screenshots
 
-All screenshots are taken from the live demo instance running **Tesla Carview v3.1** in dark mode at 1440 × 900 px.
+All screenshots are taken from the live demo instance in dark mode at 1440 × 900 px.
 
 > 🇩🇪 [Deutsche Version](DE-Screenshots)
 

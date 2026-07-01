@@ -1,6 +1,6 @@
 # Screenshots
 
-Alle Screenshots stammen von der Live-Demo-Instanz mit **Tesla Carview v3.1** im Dunkelmodus, Auflösung 1440 × 900 px.
+Alle Screenshots stammen von der Live-Demo-Instanz im Dunkelmodus, Auflösung 1440 × 900 px.
 
 > 🇬🇧 [English version](Screenshots)
 
