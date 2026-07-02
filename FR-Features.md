@@ -45,7 +45,6 @@ Le tableau de bord est votre vue centrale :
 - **Widget tarifaire dynamique** — prix actuel (aWATTar DE/AT, Tibber) avec courbe 24 h et fenêtre de charge automatique
 - **Intervalles de maintenance** — rappels TÜV, huile, liquide de frein, etc.
 - **Santé système** — état de l'API Tesla, Fleet Telemetry, taille de la base de données
-- **Aperçus hebdomadaires proactifs (v3.30)** — carte du tableau de bord « Votre semaine » avec des indications en clair : kilométrage, consommation vs moyenne sur 90 jours (avec justification liée au froid), coût de recharge et anomalies ouvertes. Statistiques pures ; amélioration optionnelle par un LLM local (Ollama)
 
 Le tableau de bord est entièrement personnalisable via **Paramètres → Lancer l'assistant**.
 
@@ -90,9 +89,6 @@ Disponible pour **tous les véhicules** — à configurer par véhicule dans **P
 ### Facturation & facture PDF
 Générez des factures PDF pour remboursement (**Facturation → Créer une facture**) — entièrement côté client. Les fonctions de facturation sont réservées aux **véhicules de fonction**.
 
-### Progression de charge, coût par lieu & meilleurs créneaux (v3.24–v3.26)
-Chaque session affiche via « 📈 Voir la progression » sa courbe de puissance/état de charge, les chiffres clés et une estimation du soutirage réseau. La section « Coût par lieu » agrège par lieu (nombre de recharges, kWh, coût total, prix moyen €/kWh). Avec un fournisseur de prix (aWattar/Tibber) connecté sous **Paramètres → Tarif**, « Meilleurs créneaux de recharge » indique le prix actuel et le meilleur créneau de 4 h/8 h des 24 prochaines heures. Statistiques pures.
-
 ---
 
 ### Validation OwnTracks (v3.11.0)
@@ -123,8 +119,6 @@ Six sections sur `/battery`, **entièrement local et purement statistique** (pas
 
 Sources : `battery_snapshots`, `trips`, `charging_sessions`, plus un appel Open-Meteo unique pour le préconditionnement. Persistance dans `battery_anomalies` et `precondition_suggestions` avec contraintes UNIQUE (idempotent). Le moteur Companion tourne chaque nuit + toutes les 6 heures.
 
-**Santé & prévision (v3.27–v3.28)** — projection linéaire de l'autonomie normalisée à 100 % avec bande de confiance (dégradation par an, autonomie dans 3 ans, temps jusqu'à 80 %), plus une alerte de tendance de décharge à l'arrêt en cas de hausse durable. Statistiques pures, sans IA.
-
 ---
 
 ## 🗺️ Planificateur d'itinéraire
@@ -139,8 +133,6 @@ Planifiez vos trajets à l'avance et envoyez-les directement à la navigation Te
 - **Envoyer au Tesla** — un tap envoie la destination à la navigation du véhicule
 - **Sauvegarder les itinéraires** — routes favorites pour un accès rapide
 - **Repli ABRP** — lien optionnel vers A Better Route Planner
-
-**Autonomie personnelle au lieu du WLTP (v3.29)** — le SoC à l'arrivée est calculé d'après votre consommation réelle dépendante de la température, avec une bande de confiance et un avertissement « pourrait être juste ». Statistiques pures.
 
 ---
 
@@ -166,8 +158,6 @@ Documentez tous les événements de maintenance :
 ### Intervalles et rappels
 Configurez des intervalles récurrents (**Paramètres → Intervalles de maintenance**). Des notifications push sont envoyées 30 jours et 1 000 km avant chaque échéance.
 
-**Prévision d'échéance & perspective de coûts (v3.31)** — pour les intervalles en km, TeslaView projette d'après votre kilométrage quand l'échéance arrivera ; le cockpit TCO affiche en plus une perspective de coûts sur 12 mois. Statistiques pures.
-
 ---
 
 ## 💬 Grok Chat (Assistant IA)
@@ -180,12 +170,6 @@ Posez des questions sur vos données Tesla en langage naturel, alimenté par xAI
 - Requêtes via backend uniquement — jamais directement vers xAI
 
 > Nécessite une clé API xAI (`XAI_API_KEY` dans `.env`). Obtenez-en une sur [console.x.ai](https://console.x.ai).
-
----
-
-## 🛡️ Auto-test opérationnel (v3.32)
-
-Sur demande et chaque semaine, Tesla Carview vérifie la sécurité et l'intégrité des sauvegardes (couverture MFA, clé de chiffrement, intégrité SQLite, fraîcheur et intégrité de la dernière sauvegarde) sous forme de rapport à feux tricolores. Diagnostic pur.
 
 ---
 

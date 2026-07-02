@@ -39,8 +39,6 @@ Das Dashboard ist deine zentrale Übersicht:
 
 Das Dashboard ist vollständig anpassbar: Karten ein-/ausblenden und neu sortieren unter **Einstellungen → Wizard starten**.
 
-**Proaktive Wochen-Insights (v3.30)** — Dashboard-Karte „Deine Woche" mit Klartext-Hinweisen: Fahrleistung, Verbrauch vs. 90-Tage-Schnitt (inkl. Kälte-Begründung), Ladekosten und offene Auffälligkeiten. Reine Statistik; optionale lokale LLM-Veredelung (Ollama) nachrüstbar.
-
 ---
 
 ## 🚗 Fahrten (Fahrtenbuch)
@@ -94,9 +92,6 @@ Steht für **alle Fahrzeuge** zur Verfügung — pro Fahrzeug unter **Einstellun
 ### Kostenabrechnung & PDF-Rechnung
 PDF-Rechnungen für die Erstattung (z. B. durch den Arbeitgeber) unter **Abrechnung → Rechnung erstellen** — vollständig clientseitig generiert. Abrechnungs-Funktionen sind ausschließlich für **Dienstwagen** verfügbar.
 
-### Ladeverlauf, Kosten nach Ort & günstige Ladefenster (v3.24–v3.26)
-Jede Session öffnet über *„📈 Verlauf ansehen"* ihren **Ladeverlauf** — Leistungs- und Ladestandskurve über die Zeit plus Eckdaten (Dauer, geladene kWh, Ø-/Spitzenleistung, Kosten) und eine klar gekennzeichnete Schätzung von Netzentnahme und Ladeverlust (Wirkungsgrad je Ladetyp). Die Sektion **„Kosten nach Ort"** fasst je Ladeort Anzahl, kWh, Gesamtkosten und Ø €/kWh zusammen — mit Heim-/Auswärts-Kennzeichnung. Ist ein Strompreis-Anbieter (aWATTar/Tibber) verbunden, zeigt **„Günstige Ladefenster"** den aktuellen Preis sowie das günstigste 4- und 8-Stunden-Fenster der nächsten 24 Stunden samt Stundenraster.
-
 ---
 
 ## 🔋 Akku — Battery-Health-Dashboard (Companion)
@@ -114,8 +109,6 @@ Sechs Sektionen auf `/battery`, alles **rein lokal und statistisch** (keine KI, 
 **Phase 2 (ab v3.7.0):**
 - **Companion-Alerts** — persistierte Anomalien mit Push-Benachrichtigung (1× pro Vorfall) und „Als gesehen / Verwerfen"-Aktionen
 - **Vorklimatisierungs-Empfehlung** — Push bei <5 °C oder >30 °C zur typischen Abfahrtszeit, abgeleitet aus den letzten 30 Tagen Trip-Daten
-
-**Gesundheit & Prognose (v3.27) und Standby-Drain-Trend (v3.28):** Eine lineare Hochrechnung der auf 100 % SoC normierten Reichweite mit 95-%-Konfidenzband zeigt die Degradationsrate (%/Jahr und km/Jahr), die prognostizierte Reichweite in 3 Jahren und die geschätzte Zeit bis 80 % des Startwerts (erscheint ab 14 Messtagen, reine Statistik ohne KI). Beim Phantom-Drain warnt zusätzlich ein Hinweis-Banner, wenn der Median der letzten 7 Tage anhaltend über den 30 Tagen davor liegt (bzw. dauerhaft >0,8 %/h).
 
 Quellen: `battery_snapshots`, `trips`, `charging_sessions`, plus eine externe Open-Meteo-Anfrage nur für Vorklim. Persistierung in `battery_anomalies` und `precondition_suggestions` mit UNIQUE-Constraint (idempotent). Companion-Engine läuft nightly + alle 6 Stunden.
 
@@ -142,8 +135,6 @@ Routen im Voraus planen und direkt an die Tesla-Navigation senden:
 - **Verkehrshinweise** — Staumeldungen via HERE Maps (optionaler API-Key)
 - **Blitzer-Overlay** — Radar-/Kamera-Warnungen aus OpenStreetMap (Rechtshinweis wird angezeigt)
 - **Tile-Proxy** — alle Kartenkacheln über Backend-Proxy (kein CSP-Block, kein Rate-Limit)
-
-**Persönliche Reichweite statt WLTP (v3.29)** — Der prognostizierte Ankunfts-Ladestand kommt aus deinem eigenen, temperatur-abhängigen Verbrauch (aus der Trip-Historie), nicht aus der WLTP-Reichweite. Ist die Ziel-Temperatur aus dem Wetter bekannt, zählen nur Fahrten aus einem ±7-°C-Fenster. Zusätzlich angezeigt werden ein Vertrauensband (erwartete Schwankung einzelner Fahrten), die Datenbasis und eine „Könnte knapp werden"-Warnung, wenn das Band ins Kritische reicht. Reine Statistik, keine KI; ohne genügend Trips greift die bisherige WLTP-Schätzung.
 
 ---
 
@@ -173,8 +164,6 @@ Alle Wartungsereignisse dokumentieren:
 
 ### Wartungsintervalle & Erinnerungen
 Intervalle unter **Einstellungen → Wartungsintervalle** konfigurieren. Web-Push-Benachrichtigungen werden 30 Tage und 1 000 km vor Fälligkeit gesendet. Das Dashboard zeigt eine Vorschaukarte mit anstehenden Terminen.
-
-**Vorausschau & 12-Monats-Kostenausblick (v3.31)** — Bei km-Intervallen rechnet Tesla Carview aus deiner tatsächlichen Fahrleistung (Ø km/Tag der letzten 90 Tage) hoch, wann ein Intervall voraussichtlich fällig wird („≈ in ~6 Wochen"); der HU/TÜV-Termin läuft als reguläres Zeit-Intervall mit Countdown mit. Im TCO-Cockpit zeigt ein 12-Monats-Kostenausblick die erwarteten Wartungs-, Strom-, Versicherungs- und Steuerkosten der nächsten 12 Monate (fortgeschrieben aus den letzten 12 Monaten). Reine Statistik.
 
 ---
 
@@ -208,12 +197,6 @@ Der eingebaute Tesla-Browser kann kein Face ID oder Hardware-Schlüssel verwende
 
 ### Passwort
 Standard-Benutzername/Passwort-Authentifizierung mit bcrypt. Admins können Reset-Links für Benutzer generieren.
-
----
-
-## 🛡️ Betriebs-Selbsttest (v3.32)
-
-Ganz oben unter **System** liegt der **Betriebs-Selbsttest**: Auf „Jetzt prüfen" — und automatisch wöchentlich im nächtlichen Wartungslauf — prüft Tesla Carview Sicherheit und Backup-Integrität: MFA-Abdeckung, Verschlüsselungsschlüssel, kritische Secrets, Audit-Log-Aktivität, SQLite-Datenbank-Integrität sowie Aktualität und Inhalt des letzten Backups (Datei lesbar, alle Tabellen enthalten). Ergebnis ist eine Ampel je Prüfung; Auffälligkeiten landen zusätzlich im Audit-Log. Reine Diagnostik.
 
 ---
 
