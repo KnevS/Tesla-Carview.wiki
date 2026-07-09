@@ -33,6 +33,7 @@ Tesla Carview covers the full lifecycle of your Tesla — from tracking every tr
 | 🔐 Security | Passkeys, MFA (TOTP), QR-SSO for Tesla browser |
 | 🌍 Multi-Language | DE · EN · FR · ES · TR · EL |
 | 📱 PWA | Installable on home screen, offline shell |
+| 📈 Analytics | Trip metrics table, geo heatmap (4 layers, custom colours), zone analysis in the trip detail |
 
 ---
 
@@ -79,6 +80,15 @@ When you use OwnTracks for GPS, three lines of defense protect your data:
 - **Manual pause toggle** — emergency brake for rental-car vacations etc.
 
 Setup is in the handbook under `{#owntracks-validation}`, step by step.
+
+---
+
+## 📈 Trip metrics, heatmap & zone analysis
+
+- **Trip metrics (v3.37)** — sortable table of all trips: duration, distance, consumption, speed and power each as min/max/avg; summary tiles, CSV export, scope up to "All"
+- **Geo heatmap (v3.38–v3.41)** — map with four individually toggleable layers: trips (start/end density), charging sessions, charging spots and routes (as lines); selectable time range, each layer's colour adjustable
+- **Zone analysis in the trip detail (v3.39)** — speed bands, own geofence/charging-spot zones or a freely chosen section: tabular values + map highlighting, hint markers for Vmax, peak power, regeneration and stops
+- **App Hub: custom apps (v3.40)** — admins create their own web apps (emoji, name, URL, note), "Custom" category, audit log
 
 ---
 

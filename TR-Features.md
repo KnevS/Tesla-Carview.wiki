@@ -33,6 +33,7 @@ Tesla Carview, Tesla'nızın tüm yaşam döngüsünü kapsar — her sürüşü
 | 🔐 Güvenlik | Passkey'ler, MFA (TOTP), Tesla tarayıcısı için QR-SSO |
 | 🌍 Çok Dilli | DE · EN · FR · ES · TR · EL |
 | 📱 PWA | Ana ekrana kurulabilir, çevrimdışı kabuk |
+| 📈 Analiz | Sürüş değerleri tablosu, coğrafi ısı haritası (4 katman, özel renkler), sürüş detayında bölge analizi |
 
 ---
 
@@ -63,6 +64,15 @@ Her sürüş otomatik olarak kaydedilir:
 - Sıralı numaralandırma ve kilit işlevi
 - **PDF dışa aktarma** — A4 yatay format, tüm zorunlu alanlar
 - Sürüş birleştirme, bölme ve manuel giriş
+
+---
+
+## 📈 Sürüş değerleri, ısı haritası ve bölge analizi
+
+- **Sürüş değerleri (v3.37)** — tüm sürüşlerin sıralanabilir tablosu: süre, mesafe, tüketim, hız ve güç min/maks/ort olarak; özet kartları, CSV dışa aktarma, «Tümü»ne kadar kapsam
+- **Coğrafi ısı haritası (v3.38–v3.41)** — ayrı ayrı açılıp kapanabilen dört katmanlı harita: sürüşler (başlangıç/varış yoğunluğu), şarjlar, şarj konumları ve güzergâhlar (çizgi olarak); seçilebilir dönem, her katmanın rengi ayarlanabilir
+- **Sürüş detayında bölge analizi (v3.39)** — hız aralıkları, kendi coğrafi sınır/şarj konumu bölgelerin veya serbest bir kesit: tablo değerleri + haritada vurgulama, Vmax, tepe güç, geri kazanım ve duraklar için işaretçiler
+- **App Hub: özel uygulamalar (v3.40)** — yöneticiler kendi web uygulamalarını oluşturur (emoji, ad, URL, not), «Özel» kategorisi, denetim günlüğü
 
 ---
 

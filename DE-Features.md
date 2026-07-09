@@ -24,6 +24,7 @@ Tesla Carview deckt den gesamten Lebenszyklus deines Tesla ab — vom Tracking j
 | 🔐 Sicherheit | Passkeys, MFA (TOTP), QR-SSO für Tesla-Browser |
 | 🌍 Mehrsprachig | DE · EN · FR · ES · TR · EL |
 | 📱 PWA | Auf Home-Screen installierbar, Offline-Shell |
+| 📈 Analyse | Fahrtwerte-Tabelle, Geo-Heatmap (4 Ebenen, eigene Farben), Zonen-Analyse im Fahrtdetail |
 
 ---
 
@@ -70,6 +71,15 @@ Wenn du OwnTracks für GPS nutzt, gibt es drei Schutzlinien gegen Falschdaten:
 - **Manueller Pause-Toggle** — Notbremse für Mietwagen-Urlaub etc.
 
 Setup ist im Handbuch unter `{#owntracks-validation}` Schritt-für-Schritt erklärt.
+
+---
+
+## 📈 Fahrtwerte, Heatmap & Zonen-Analyse
+
+- **Fahrtwerte (v3.37)** — sortierbare Tabelle aller Fahrten: Dauer, Strecke, Verbrauch, Geschwindigkeit und Leistung je als Min/Max/Ø; Summen-Kacheln, CSV-Export, Umfang bis „Alle"
+- **Geo-Heatmap (v3.38–v3.41)** — Karte mit vier einzeln schaltbaren Ebenen: Fahrten (Start/Ziel-Dichte), Ladevorgänge, Ladeorte und Fahrwege (Routen-Linien); Zeitraum wählbar, Farbe jeder Ebene frei anpassbar
+- **Zonen-Analyse im Fahrtdetail (v3.39)** — Tempo-Zonen, eigene Geofence-/Ladeort-Zonen oder ein frei gewählter Abschnitt: tabellarische Werte + Karten-Hervorhebung, Hinweis-Marker für Vmax, Spitzenleistung, Rekuperation und Stopps
+- **App-Hub: eigene Apps (v3.40)** — Admins legen eigene Web-Apps an (Emoji, Name, URL, Notiz), Kategorie „Eigene", Audit-Log
 
 ---
 

@@ -33,6 +33,7 @@ Tesla Carview couvre l'ensemble du cycle de vie de votre Tesla — du suivi de c
 | 🔐 Sécurité | Passkeys, MFA (TOTP), QR-SSO pour le navigateur Tesla |
 | 🌍 Multilingue | DE · EN · FR · ES · TR · EL |
 | 📱 PWA | Installable sur l'écran d'accueil, shell hors ligne |
+| 📈 Analyse | Tableau des données de trajet, carte de chaleur géo (4 calques, couleurs personnalisables), analyse par zones du trajet |
 
 ---
 
@@ -69,6 +70,15 @@ Chaque trajet est enregistré automatiquement :
 - **Export PDF** en A4 paysage avec tous les champs obligatoires
 - Fusion et fractionnement de trajets
 - Création manuelle de trajets oubliés
+
+---
+
+## 📈 Données de trajet, carte de chaleur & analyse par zones
+
+- **Données de trajet (v3.37)** — tableau triable de tous les trajets : durée, distance, consommation, vitesse et puissance en min/max/moy ; cartes de synthèse, export CSV, portée jusqu'à « Tous »
+- **Carte de chaleur géo (v3.38–v3.41)** — carte avec quatre calques activables séparément : trajets (densité départ/arrivée), charges, lieux de charge et itinéraires (en lignes) ; période au choix, couleur de chaque calque réglable
+- **Analyse par zones du trajet (v3.39)** — plages de vitesse, zones propres (géorepérages/lieux de charge) ou section libre : valeurs en tableau + mise en évidence sur la carte, repères Vmax, puissance max, régénération et arrêts
+- **App Hub : apps personnalisées (v3.40)** — les admins créent leurs propres web apps (emoji, nom, URL, note), catégorie « Personnalisées », journal d'audit
 
 ---
 

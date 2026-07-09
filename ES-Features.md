@@ -33,6 +33,7 @@ Tesla Carview cubre todo el ciclo de vida de tu Tesla — desde el seguimiento d
 | 🔐 Seguridad | Passkeys, MFA (TOTP), QR-SSO para el navegador Tesla |
 | 🌍 Multilingüe | DE · EN · FR · ES · TR · EL |
 | 📱 PWA | Instalable en la pantalla de inicio, shell sin conexión |
+| 📈 Análisis | Tabla de métricas de viaje, mapa de calor geográfico (4 capas, colores propios), análisis de zonas del viaje |
 
 ---
 
@@ -65,6 +66,15 @@ Cada viaje se registra automáticamente:
 - Numeración secuencial y función de bloqueo
 - **Exportación PDF** en A4 horizontal con todos los campos obligatorios
 - Fusión y división de viajes, creación manual
+
+---
+
+## 📈 Métricas de viaje, mapa de calor y análisis de zonas
+
+- **Métricas de viaje (v3.37)** — tabla ordenable de todos los viajes: duración, distancia, consumo, velocidad y potencia como mín/máx/media; tarjetas de resumen, exportación CSV, alcance hasta «Todas»
+- **Mapa de calor geográfico (v3.38–v3.41)** — mapa con cuatro capas activables por separado: viajes (densidad inicio/fin), cargas, lugares de carga y trayectos (como líneas); periodo seleccionable, color de cada capa ajustable
+- **Análisis de zonas del viaje (v3.39)** — rangos de velocidad, zonas propias (geocercas/lugares de carga) o un tramo libre: valores en tabla + resaltado en el mapa, marcadores de Vmax, potencia máxima, regeneración y paradas
+- **App Hub: apps propias (v3.40)** — los admins crean sus propias web apps (emoji, nombre, URL, nota), categoría «Propias», registro de auditoría
 
 ---
 
