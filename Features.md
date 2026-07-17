@@ -117,6 +117,9 @@ Generate PDF invoices for reimbursement (**Billing → Generate Invoice**). Sele
 - **Cost by location** — sums per location the number of charges, kWh, total cost and average €/kWh, with a home/away marker.
 - **Cheapest charging windows** — when an electricity price provider (aWattar/Tibber) is connected, shows the current price plus the cheapest 4 h and 8 h window over the next 24 hours, with an hourly grid.
 
+### Charge planner (v3.42.0)
+The **charge planner** (navigation **Planning → Charge Planner**) picks the **cheapest hours before departure** from the dynamic tariff (aWATTar/Tibber) — not necessarily contiguous. Enter current/target charge, battery capacity, charging power and departure time; it returns the energy to add, charging time, optimal cost and the savings versus charging straight away, plus a bar chart with the chosen charging hours highlighted in green. Pure price-curve analysis — no vehicle access, works without the Fleet API.
+
 ---
 
 ## 🔋 Battery — Health dashboard (Companion)

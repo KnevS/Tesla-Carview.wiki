@@ -108,6 +108,9 @@ PDF-Rechnungen für die Erstattung (z. B. durch den Arbeitgeber) unter **Abrechn
 - **Kosten nach Ort** — je Ladeort zusammengefasst: Anzahl, kWh, Gesamtkosten und Ø €/kWh, mit Heim-/Auswärts-Kennzeichnung.
 - **Günstige Ladefenster** — bei verbundenem Strompreis-Anbieter (aWATTar/Tibber) der aktuelle Preis sowie das günstigste 4- und 8-Stunden-Fenster der nächsten 24 Stunden samt Stundenraster.
 
+### Ladeplaner (v3.42.0)
+Der **Ladeplaner** (Navigation **Planung → Ladeplaner**) wählt aus dem dynamischen Tarif (aWATTar/Tibber) die **günstigsten Stunden bis zur Abfahrt** — auch nicht zusammenhängend. Eingabe von aktuellem/Ziel-Ladestand, Akkukapazität, Ladeleistung und Abfahrtszeit; Ausgabe: nachzuladende Energie, Ladedauer, optimale Kosten und die Ersparnis gegenüber sofortigem Laden, plus ein Balkendiagramm mit grün markierten Ladestunden. Reine Preiskurven-Auswertung — kein Fahrzeug-Zugriff, ohne Fleet-API nutzbar.
+
 ---
 
 ## 🔋 Akku — Battery-Health-Dashboard (Companion)

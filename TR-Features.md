@@ -103,6 +103,9 @@ GPS için OwnTracks kullanıyorsanız, üç savunma hattı verilerinizi korur:
 
 Adım adım kurulum kılavuzda `{#owntracks-validation}` altında.
 
+### Şarj planlayıcı (v3.42.0)
+**Şarj planlayıcı** (gezinme **Planlama → Şarj planlayıcı**), dinamik tariften (aWATTar/Tibber) kalkıştan önceki **en ucuz saatleri** seçer; mutlaka ardışık değil. Mevcut/hedef şarj, batarya kapasitesi, şarj gücü ve kalkış saatini girin; şarj edilecek enerjiyi, şarj süresini, en uygun maliyeti ve hemen şarj etmeye kıyasla tasarrufu döndürür; ayrıca seçilen şarj saatlerinin yeşil vurgulandığı bir çubuk grafik. Yalnızca fiyat eğrisi analizi — araca erişim yok, Fleet API olmadan çalışır.
+
 ---
 
 ## 🔋 Batarya — Sağlık paneli (Companion)

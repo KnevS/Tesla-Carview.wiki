@@ -115,6 +115,9 @@ Si vous utilisez OwnTracks pour le GPS, trois lignes de défense protègent vos 
 
 Configuration pas à pas dans le manuel sous `{#owntracks-validation}`.
 
+### Planificateur de charge (v3.42.0)
+Le **planificateur de charge** (navigation **Planification → Planificateur de charge**) choisit dans le tarif dynamique (aWATTar/Tibber) les **heures les moins chères avant le départ**, pas forcément consécutives. Saisissez la charge actuelle/cible, la capacité de la batterie, la puissance de charge et l'heure de départ ; il renvoie l'énergie à charger, la durée de charge, le coût optimal et l'économie par rapport à une charge immédiate, ainsi qu'un graphique à barres avec les heures de charge surlignées en vert. Simple analyse de la courbe de prix : sans accès au véhicule, fonctionne sans la Fleet API.
+
 ---
 
 ## 🔋 Batterie — Tableau santé (Companion)
