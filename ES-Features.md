@@ -112,6 +112,12 @@ Configuración paso a paso en el manual bajo `{#owntracks-validation}`.
 ### Planificador de carga (v3.42.0)
 El **planificador de carga** (navegación **Planificación → Planificador de carga**) elige de la tarifa dinámica (aWATTar/Tibber) las **horas más baratas antes de la salida**, no necesariamente consecutivas. Introduce la carga actual/objetivo, la capacidad de la batería, la potencia de carga y la hora de salida; devuelve la energía a cargar, el tiempo de carga, el coste óptimo y el ahorro frente a cargar de inmediato, además de un gráfico de barras con las horas de carga resaltadas en verde. Solo análisis de la curva de precios: sin acceso al vehículo, funciona sin la Fleet API.
 
+### Reembolso profesional/privado (v3.43.0)
+Para coches de empresa, la facturación divide el coste de carga en casa entre profesional/privado y genera un PDF de reembolso — por **tarifa plana** (§ 3 Nr. 50 EStG alemán, 30/70 €/mes) o **cuota por km** (parte profesional × coste de carga en casa). Solo coches de empresa, en alemán.
+
+### Carga con excedente solar (v3.44.0)
+Carga solo con excedente solar: lee el excedente de un **sensor de Home Assistant** (API REST local) y deriva la corriente de carga recomendada (`excedente ÷ (tensión × fases)`). «Aplicar ahora» fija la corriente e inicia/detiene la carga (Fleet API + clave virtual). Totalmente local, sin nube.
+
 ---
 
 ## 🔋 Batería — Panel de salud (Companion)

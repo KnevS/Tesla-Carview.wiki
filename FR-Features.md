@@ -118,6 +118,12 @@ Configuration pas à pas dans le manuel sous `{#owntracks-validation}`.
 ### Planificateur de charge (v3.42.0)
 Le **planificateur de charge** (navigation **Planification → Planificateur de charge**) choisit dans le tarif dynamique (aWATTar/Tibber) les **heures les moins chères avant le départ**, pas forcément consécutives. Saisissez la charge actuelle/cible, la capacité de la batterie, la puissance de charge et l'heure de départ ; il renvoie l'énergie à charger, la durée de charge, le coût optimal et l'économie par rapport à une charge immédiate, ainsi qu'un graphique à barres avec les heures de charge surlignées en vert. Simple analyse de la courbe de prix : sans accès au véhicule, fonctionne sans la Fleet API.
 
+### Remboursement professionnel/privé (v3.43.0)
+Pour les voitures de fonction, la facturation répartit le coût de charge à domicile entre professionnel/privé et génère un PDF de remboursement — par **forfait** (§ 3 Nr. 50 EStG allemand, 30/70 €/mois) ou **quote-part km** (part professionnelle × coût de charge à domicile). Voitures de fonction uniquement, en allemand.
+
+### Charge sur surplus solaire (v3.44.0)
+Ne charge qu'avec le surplus solaire : lit le surplus depuis un **capteur Home Assistant** (API REST locale) et en déduit le courant de charge recommandé (`surplus ÷ (tension × phases)`). « Appliquer » règle le courant et démarre/arrête la charge (Fleet API + clé virtuelle). Entièrement local, sans cloud.
+
 ---
 
 ## 🔋 Batterie — Tableau santé (Companion)

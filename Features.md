@@ -120,6 +120,12 @@ Generate PDF invoices for reimbursement (**Billing → Generate Invoice**). Sele
 ### Charge planner (v3.42.0)
 The **charge planner** (navigation **Planning → Charge Planner**) picks the **cheapest hours before departure** from the dynamic tariff (aWATTar/Tibber) — not necessarily contiguous. Enter current/target charge, battery capacity, charging power and departure time; it returns the energy to add, charging time, optimal cost and the savings versus charging straight away, plus a bar chart with the chosen charging hours highlighted in green. Pure price-curve analysis — no vehicle access, works without the Fleet API.
 
+### Business/private reimbursement (v3.43.0)
+For company cars, the cost billing splits the home-charging cost into business/private and produces a reimbursement PDF — via **flat rate** (German § 3 No. 50 EStG, €30/€70 per month) or **mileage share** (business km share × home-charging cost). Company cars only, German-language.
+
+### Solar surplus charging (v3.44.0)
+Charges only from solar surplus: reads the surplus from a **Home Assistant sensor** (local REST API) and derives the recommended charging current (`surplus ÷ (voltage × phases)`). "Apply now" sets the current and starts/stops charging (Fleet API + virtual key). Fully local, no cloud.
+
 ---
 
 ## 🔋 Battery — Health dashboard (Companion)

@@ -106,6 +106,12 @@ Adım adım kurulum kılavuzda `{#owntracks-validation}` altında.
 ### Şarj planlayıcı (v3.42.0)
 **Şarj planlayıcı** (gezinme **Planlama → Şarj planlayıcı**), dinamik tariften (aWATTar/Tibber) kalkıştan önceki **en ucuz saatleri** seçer; mutlaka ardışık değil. Mevcut/hedef şarj, batarya kapasitesi, şarj gücü ve kalkış saatini girin; şarj edilecek enerjiyi, şarj süresini, en uygun maliyeti ve hemen şarj etmeye kıyasla tasarrufu döndürür; ayrıca seçilen şarj saatlerinin yeşil vurgulandığı bir çubuk grafik. Yalnızca fiyat eğrisi analizi — araca erişim yok, Fleet API olmadan çalışır.
 
+### İş/özel geri ödeme (v3.43.0)
+Şirket araçları için faturalama, ev şarj maliyetini iş/özel olarak ayırır ve geri ödeme PDF'i üretir — **sabit oran** (Alman § 3 Nr. 50 EStG, 30/70 €/ay) veya **km payı** (iş km payı × ev şarj maliyeti) ile. Yalnızca şirket araçları, Almanca.
+
+### Solar fazlası şarjı (v3.44.0)
+Yalnızca güneş fazlasıyla şarj eder: fazlayı bir **Home Assistant sensöründen** (yerel REST API) okur ve önerilen şarj akımını türetir (`fazla ÷ (gerilim × faz)`). "Şimdi uygula" akımı ayarlar ve şarjı başlatır/durdurur (Fleet API + Virtual Key). Tamamen yerel, bulut yok.
+
 ---
 
 ## 🔋 Batarya — Sağlık paneli (Companion)
