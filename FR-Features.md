@@ -73,6 +73,12 @@ Chaque trajet est enregistré automatiquement :
 
 ---
 
+### Fiscalité voiture de fonction (v3.45.0)
+Compare la règle du 1 % à la méthode du carnet de bord et calcule l'avantage en nature — avec un **taux VE dépendant de la date** (0,25/0,5/1 %, plafond du prix catalogue selon la date d'acquisition). Voitures de fonction uniquement, en allemand.
+
+### Carnet de bord infalsifiable (v3.47.0)
+Chaque modification d'un trajet est inscrite dans une **chaîne de hachage chaînée et signée HMAC** — l'historique ne peut être altéré discrètement (GoBD). Vérification d'intégrité + mention dans le PDF fiscal.
+
 ## 📈 Données de trajet, carte de chaleur & analyse par zones
 
 - **Données de trajet (v3.37)** — tableau triable de tous les trajets : durée, distance, consommation, vitesse et puissance en min/max/moy ; cartes de synthèse, export CSV, portée jusqu'à « Tous »
@@ -148,6 +154,9 @@ Six sections sur `/battery`, **entièrement local et purement statistique** (pas
 Sources : `battery_snapshots`, `trips`, `charging_sessions`, plus un appel Open-Meteo unique pour le préconditionnement. Persistance dans `battery_anomalies` et `precondition_suggestions` avec contraintes UNIQUE (idempotent). Le moteur Companion tourne chaque nuit + toutes les 6 heures.
 
 ---
+
+### Certificat SoH (v3.46.0)
+Certificat de santé de la batterie en PDF pour restitution de leasing/revente — autonomie à 100 %, taux de dégradation, prévision jusqu'à 80 %, SoH en % en option. Estimation statistique, sans garantie.
 
 ## 🗺️ Planificateur d'itinéraire
 

@@ -67,6 +67,12 @@ Her sürüş otomatik olarak kaydedilir:
 
 ---
 
+### Şirket aracı vergisi (v3.45.0)
+%1 kuralı ile seyir defteri yöntemini karşılaştırır ve nakdi menfaati hesaplar — **tarihe bağlı EV oranıyla** (%0,25/%0,5/%1, satın alma tarihine göre liste fiyatı sınırı). Yalnızca şirket araçları, Almanca.
+
+### Değiştirilemez seyir defteri (v3.47.0)
+Her sürüş değişikliği **HMAC ile imzalı, zincirli bir hash zincirine** yazılır — geçmiş sonradan fark edilmeden değiştirilemez (GoBD). Bütünlük kontrolü + vergi PDF'inde beyan.
+
 ## 📈 Sürüş değerleri, ısı haritası ve bölge analizi
 
 - **Sürüş değerleri (v3.37)** — tüm sürüşlerin sıralanabilir tablosu: süre, mesafe, tüketim, hız ve güç min/maks/ort olarak; özet kartları, CSV dışa aktarma, «Tümü»ne kadar kapsam
@@ -135,6 +141,9 @@ Kaynaklar: `battery_snapshots`, `trips`, `charging_sessions`, artı ön iklimlen
 **Sağlık ve tahmin (v3.27–v3.28):** %100 SoC'ye normalize edilmiş menzilin güven bandıyla doğrusal projeksiyonu (yıllık yıpranma, 3 yıl içindeki menzil, %80'e kalan süre), ayrıca park halindeki tüketimde kalıcı artış olursa bekleme boşalma trend uyarısı. Salt istatistik, yapay zeka yok.
 
 ---
+
+### SoH sertifikası (v3.46.0)
+Leasing iadesi/satış için PDF batarya sağlık sertifikası — %100'de menzil, bozunma oranı, %80'e kadar tahmin, isteğe bağlı %SoH. İstatistiksel tahmin, garanti yok.
 
 ## 🗺️ Rota Planlayıcı
 

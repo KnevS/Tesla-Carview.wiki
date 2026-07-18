@@ -83,6 +83,12 @@ Setup is in the handbook under `{#owntracks-validation}`, step by step.
 
 ---
 
+### Company-car tax (v3.45.0)
+Compares the 1% rule with the logbook method and computes the taxable benefit — with a **date-dependent EV rate** (0.25/0.5/1%, gross-list-price cap by acquisition date). Company cars only, German-language.
+
+### Tamper-proof logbook (v3.47.0)
+Every trip change lands in an **HMAC-signed linked hash chain** — the change history cannot be silently altered afterwards (GoBD). Integrity check + statement in the tax-office PDF.
+
 ## 📈 Trip metrics, heatmap & zone analysis
 
 - **Trip metrics (v3.37)** — sortable table of all trips: duration, distance, consumption, speed and power each as min/max/avg; summary tiles, CSV export, scope up to "All"
@@ -151,6 +157,9 @@ Six sections on `/battery`, **fully local and statistics-only** (no AI, no cloud
 Sources: `battery_snapshots`, `trips`, `charging_sessions`, plus a single Open-Meteo call for preconditioning. Persistence in `battery_anomalies` and `precondition_suggestions` with UNIQUE constraints (idempotent). The companion engine runs nightly + every 6 hours.
 
 ---
+
+### SoH certificate (v3.46.0)
+Battery health certificate as PDF for lease return/resale — range at 100%, degradation rate, projection to 80%, optional SoH in %. Statistical estimate, no warranty.
 
 ## 🗺️ Route Planner
 

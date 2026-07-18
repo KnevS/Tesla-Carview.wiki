@@ -69,6 +69,12 @@ Cada viaje se registra automáticamente:
 
 ---
 
+### Impuesto coche de empresa (v3.45.0)
+Compara la regla del 1 % con el método del libro de ruta y calcula el beneficio en especie — con **tasa para VE dependiente de la fecha** (0,25/0,5/1 %, límite de precio de catálogo según la fecha de compra). Solo coches de empresa, en alemán.
+
+### Libro de ruta a prueba de manipulaciones (v3.47.0)
+Cada cambio de un viaje va a una **cadena hash enlazada y firmada con HMAC** — el historial no puede alterarse sin dejar rastro (GoBD). Verificación de integridad + declaración en el PDF fiscal.
+
 ## 📈 Métricas de viaje, mapa de calor y análisis de zonas
 
 - **Métricas de viaje (v3.37)** — tabla ordenable de todos los viajes: duración, distancia, consumo, velocidad y potencia como mín/máx/media; tarjetas de resumen, exportación CSV, alcance hasta «Todas»
@@ -142,6 +148,9 @@ Seis secciones en `/battery`, **totalmente local y solo estadística** (sin IA, 
 Fuentes: `battery_snapshots`, `trips`, `charging_sessions`, más una llamada Open-Meteo única para preacondicionamiento. Persistencia en `battery_anomalies` y `precondition_suggestions` con restricciones UNIQUE (idempotente). El motor Companion se ejecuta cada noche + cada 6 horas.
 
 ---
+
+### Certificado SoH (v3.46.0)
+Certificado de salud de la batería en PDF para devolución de leasing/reventa — autonomía al 100 %, tasa de degradación, previsión hasta el 80 %, opcional SoH en %. Estimación estadística, sin garantía.
 
 ## 🗺️ Planificador de ruta
 

@@ -74,6 +74,12 @@ Setup ist im Handbuch unter `{#owntracks-validation}` Schritt-für-Schritt erkl�
 
 ---
 
+### Dienstwagen-Versteuerung (v3.45.0)
+Vergleicht 1-%-Regel und Fahrtenbuchmethode und rechnet den geldwerten Vorteil — mit **datumsabhängigem E-Fahrzeug-Satz** (0,25/0,5/1 %, Bruttolistenpreis-Grenze nach Anschaffungsdatum). Nur Dienstwagen, deutschsprachig.
+
+### Manipulationssicheres Fahrtenbuch (v3.47.0)
+Jede Fahrt-Änderung landet in einer **HMAC-signierten, verketteten Hash-Chain** — die Änderungshistorie ist nachträglich nicht unbemerkt veränderbar (GoBD). Integritäts-Prüfung + Aussage im Finanzamt-PDF.
+
 ## 📈 Fahrtwerte, Heatmap & Zonen-Analyse
 
 - **Fahrtwerte (v3.37)** — sortierbare Tabelle aller Fahrten: Dauer, Strecke, Verbrauch, Geschwindigkeit und Leistung je als Min/Max/Ø; Summen-Kacheln, CSV-Export, Umfang bis „Alle"
@@ -144,6 +150,9 @@ Liegt der Median des Phantom-Drains (SOC-Verlust/h im Stillstand) der letzten 7 
 Quellen: `battery_snapshots`, `trips`, `charging_sessions`, plus eine externe Open-Meteo-Anfrage nur für Vorklim. Persistierung in `battery_anomalies` und `precondition_suggestions` mit UNIQUE-Constraint (idempotent). Companion-Engine läuft nightly + alle 6 Stunden.
 
 ---
+
+### SoH-Zertifikat (v3.46.0)
+Batterie-Gesundheitszertifikat als PDF für Leasingrückgabe/Wiederverkauf — Reichweite bei 100 %, Degradationsrate, Prognose bis 80 %, optional SoH in %. Statistische Schätzung, keine Gewährleistung.
 
 ## 🗺️ Routenplaner
 
