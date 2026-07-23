@@ -33,7 +33,6 @@ Tesla Carview, Tesla'nızın tüm yaşam döngüsünü kapsar — her sürüşü
 | 🔐 Güvenlik | Passkey'ler, MFA (TOTP), Tesla tarayıcısı için QR-SSO |
 | 🌍 Çok Dilli | DE · EN · FR · ES · TR · EL |
 | 📱 PWA | Ana ekrana kurulabilir, çevrimdışı kabuk |
-| 📈 Analiz | Sürüş değerleri tablosu, coğrafi ısı haritası (4 katman, özel renkler), sürüş detayında bölge analizi |
 
 ---
 
@@ -67,21 +66,6 @@ Her sürüş otomatik olarak kaydedilir:
 
 ---
 
-### Şirket aracı vergisi (v3.45.0)
-%1 kuralı ile seyir defteri yöntemini karşılaştırır ve nakdi menfaati hesaplar — **tarihe bağlı EV oranıyla** (%0,25/%0,5/%1, satın alma tarihine göre liste fiyatı sınırı). Yalnızca şirket araçları, Almanca.
-
-### Değiştirilemez seyir defteri (v3.47.0)
-Her sürüş değişikliği **HMAC ile imzalı, zincirli bir hash zincirine** yazılır — geçmiş sonradan fark edilmeden değiştirilemez (GoBD). Bütünlük kontrolü + vergi PDF'inde beyan.
-
-## 📈 Sürüş değerleri, ısı haritası ve bölge analizi
-
-- **Sürüş değerleri (v3.37)** — tüm sürüşlerin sıralanabilir tablosu: süre, mesafe, tüketim, hız ve güç min/maks/ort olarak; özet kartları, CSV dışa aktarma, «Tümü»ne kadar kapsam
-- **Coğrafi ısı haritası (v3.38–v3.41)** — ayrı ayrı açılıp kapanabilen dört katmanlı harita: sürüşler (başlangıç/varış yoğunluğu), şarjlar, şarj konumları ve güzergâhlar (çizgi olarak); seçilebilir dönem, her katmanın rengi ayarlanabilir
-- **Sürüş detayında bölge analizi (v3.39)** — hız aralıkları, kendi coğrafi sınır/şarj konumu bölgelerin veya serbest bir kesit: tablo değerleri + haritada vurgulama, Vmax, tepe güç, geri kazanım ve duraklar için işaretçiler
-- **App Hub: özel uygulamalar (v3.40)** — yöneticiler kendi web uygulamalarını oluşturur (emoji, ad, URL, not), «Özel» kategorisi, denetim günlüğü
-
----
-
 ## ⚡ Şarj
 
 Tüm şarj oturumları otomatik kayıt:
@@ -109,15 +93,6 @@ GPS için OwnTracks kullanıyorsanız, üç savunma hattı verilerinizi korur:
 
 Adım adım kurulum kılavuzda `{#owntracks-validation}` altında.
 
-### Şarj planlayıcı (v3.42.0)
-**Şarj planlayıcı** (gezinme **Planlama → Şarj planlayıcı**), dinamik tariften (aWATTar/Tibber) kalkıştan önceki **en ucuz saatleri** seçer; mutlaka ardışık değil. Mevcut/hedef şarj, batarya kapasitesi, şarj gücü ve kalkış saatini girin; şarj edilecek enerjiyi, şarj süresini, en uygun maliyeti ve hemen şarj etmeye kıyasla tasarrufu döndürür; ayrıca seçilen şarj saatlerinin yeşil vurgulandığı bir çubuk grafik. Yalnızca fiyat eğrisi analizi — araca erişim yok, Fleet API olmadan çalışır.
-
-### İş/özel geri ödeme (v3.43.0)
-Şirket araçları için faturalama, ev şarj maliyetini iş/özel olarak ayırır ve geri ödeme PDF'i üretir — **sabit oran** (Alman § 3 Nr. 50 EStG, 30/70 €/ay) veya **km payı** (iş km payı × ev şarj maliyeti) ile. Yalnızca şirket araçları, Almanca.
-
-### Solar fazlası şarjı (v3.44.0)
-Yalnızca güneş fazlasıyla şarj eder: fazlayı bir **Home Assistant sensöründen** (yerel REST API) okur ve önerilen şarj akımını türetir (`fazla ÷ (gerilim × faz)`). "Şimdi uygula" akımı ayarlar ve şarjı başlatır/durdurur (Fleet API + Virtual Key). Tamamen yerel, bulut yok.
-
 ---
 
 ## 🔋 Batarya — Sağlık paneli (Companion)
@@ -141,9 +116,6 @@ Kaynaklar: `battery_snapshots`, `trips`, `charging_sessions`, artı ön iklimlen
 **Sağlık ve tahmin (v3.27–v3.28):** %100 SoC'ye normalize edilmiş menzilin güven bandıyla doğrusal projeksiyonu (yıllık yıpranma, 3 yıl içindeki menzil, %80'e kalan süre), ayrıca park halindeki tüketimde kalıcı artış olursa bekleme boşalma trend uyarısı. Salt istatistik, yapay zeka yok.
 
 ---
-
-### SoH sertifikası (v3.46.0)
-Leasing iadesi/satış için PDF batarya sağlık sertifikası — %100'de menzil, bozunma oranı, %80'e kadar tahmin, isteğe bağlı %SoH. İstatistiksel tahmin, garanti yok.
 
 ## 🗺️ Rota Planlayıcı
 

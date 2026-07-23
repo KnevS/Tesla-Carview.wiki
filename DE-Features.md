@@ -24,7 +24,6 @@ Tesla Carview deckt den gesamten Lebenszyklus deines Tesla ab — vom Tracking j
 | 🔐 Sicherheit | Passkeys, MFA (TOTP), QR-SSO für Tesla-Browser |
 | 🌍 Mehrsprachig | DE · EN · FR · ES · TR · EL |
 | 📱 PWA | Auf Home-Screen installierbar, Offline-Shell |
-| 📈 Analyse | Fahrtwerte-Tabelle, Geo-Heatmap (4 Ebenen, eigene Farben), Zonen-Analyse im Fahrtdetail |
 
 ---
 
@@ -74,21 +73,6 @@ Setup ist im Handbuch unter `{#owntracks-validation}` Schritt-für-Schritt erkl�
 
 ---
 
-### Dienstwagen-Versteuerung (v3.45.0)
-Vergleicht 1-%-Regel und Fahrtenbuchmethode und rechnet den geldwerten Vorteil — mit **datumsabhängigem E-Fahrzeug-Satz** (0,25/0,5/1 %, Bruttolistenpreis-Grenze nach Anschaffungsdatum). Nur Dienstwagen, deutschsprachig.
-
-### Manipulationssicheres Fahrtenbuch (v3.47.0)
-Jede Fahrt-Änderung landet in einer **HMAC-signierten, verketteten Hash-Chain** — die Änderungshistorie ist nachträglich nicht unbemerkt veränderbar (GoBD). Integritäts-Prüfung + Aussage im Finanzamt-PDF.
-
-## 📈 Fahrtwerte, Heatmap & Zonen-Analyse
-
-- **Fahrtwerte (v3.37)** — sortierbare Tabelle aller Fahrten: Dauer, Strecke, Verbrauch, Geschwindigkeit und Leistung je als Min/Max/Ø; Summen-Kacheln, CSV-Export, Umfang bis „Alle"
-- **Geo-Heatmap (v3.38–v3.41)** — Karte mit vier einzeln schaltbaren Ebenen: Fahrten (Start/Ziel-Dichte), Ladevorgänge, Ladeorte und Fahrwege (Routen-Linien); Zeitraum wählbar, Farbe jeder Ebene frei anpassbar
-- **Zonen-Analyse im Fahrtdetail (v3.39)** — Tempo-Zonen, eigene Geofence-/Ladeort-Zonen oder ein frei gewählter Abschnitt: tabellarische Werte + Karten-Hervorhebung, Hinweis-Marker für Vmax, Spitzenleistung, Rekuperation und Stopps
-- **App-Hub: eigene Apps (v3.40)** — Admins legen eigene Web-Apps an (Emoji, Name, URL, Notiz), Kategorie „Eigene", Audit-Log
-
----
-
 ## ⚡ Laden
 
 Alle Ladesitzungen werden automatisch protokolliert:
@@ -113,15 +97,6 @@ PDF-Rechnungen für die Erstattung (z. B. durch den Arbeitgeber) unter **Abrechn
 - **Ladeverlauf je Session** — jede Session öffnet über *„📈 Verlauf ansehen"* ihre Leistungs- und Ladestandskurve über die Zeit, plus Eckdaten (Dauer, geladene kWh, Ø-/Spitzenleistung, Kosten) und eine klar gekennzeichnete Schätzung von Netzentnahme und Ladeverlust (Wirkungsgrad je Ladetyp).
 - **Kosten nach Ort** — je Ladeort zusammengefasst: Anzahl, kWh, Gesamtkosten und Ø €/kWh, mit Heim-/Auswärts-Kennzeichnung.
 - **Günstige Ladefenster** — bei verbundenem Strompreis-Anbieter (aWATTar/Tibber) der aktuelle Preis sowie das günstigste 4- und 8-Stunden-Fenster der nächsten 24 Stunden samt Stundenraster.
-
-### Ladeplaner (v3.42.0)
-Der **Ladeplaner** (Navigation **Planung → Ladeplaner**) wählt aus dem dynamischen Tarif (aWATTar/Tibber) die **günstigsten Stunden bis zur Abfahrt** — auch nicht zusammenhängend. Eingabe von aktuellem/Ziel-Ladestand, Akkukapazität, Ladeleistung und Abfahrtszeit; Ausgabe: nachzuladende Energie, Ladedauer, optimale Kosten und die Ersparnis gegenüber sofortigem Laden, plus ein Balkendiagramm mit grün markierten Ladestunden. Reine Preiskurven-Auswertung — kein Fahrzeug-Zugriff, ohne Fleet-API nutzbar.
-
-### Dienstlich/Privat-Erstattung (v3.43.0)
-Für Dienstwagen teilt die Kostenabrechnung die Heimladekosten dienstlich/privat auf und erzeugt ein Erstattungs-PDF — per **Pauschale** (§ 3 Nr. 50 EStG, 30/70 €/Monat) oder **Fahranteil** (dienstlicher km-Anteil × Heimladekosten). Nur Dienstwagen, deutschsprachig.
-
-### PV-Überschussladen (v3.44.0)
-Lädt nur mit Solarüberschuss: liest den Überschuss aus einem **Home-Assistant-Sensor** (lokale REST-API) und leitet die empfohlene Ladestromstärke ab (`Überschuss ÷ (Spannung × Phasen)`). „Jetzt anwenden" setzt den Ladestrom und startet/stoppt das Laden (Fleet-API + Virtual Key). Rein lokal, kein Cloud-Zwang.
 
 ---
 
@@ -150,9 +125,6 @@ Liegt der Median des Phantom-Drains (SOC-Verlust/h im Stillstand) der letzten 7 
 Quellen: `battery_snapshots`, `trips`, `charging_sessions`, plus eine externe Open-Meteo-Anfrage nur für Vorklim. Persistierung in `battery_anomalies` und `precondition_suggestions` mit UNIQUE-Constraint (idempotent). Companion-Engine läuft nightly + alle 6 Stunden.
 
 ---
-
-### SoH-Zertifikat (v3.46.0)
-Batterie-Gesundheitszertifikat als PDF für Leasingrückgabe/Wiederverkauf — Reichweite bei 100 %, Degradationsrate, Prognose bis 80 %, optional SoH in %. Statistische Schätzung, keine Gewährleistung.
 
 ## 🗺️ Routenplaner
 

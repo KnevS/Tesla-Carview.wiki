@@ -33,7 +33,6 @@ Tesla Carview cubre todo el ciclo de vida de tu Tesla — desde el seguimiento d
 | 🔐 Seguridad | Passkeys, MFA (TOTP), QR-SSO para el navegador Tesla |
 | 🌍 Multilingüe | DE · EN · FR · ES · TR · EL |
 | 📱 PWA | Instalable en la pantalla de inicio, shell sin conexión |
-| 📈 Análisis | Tabla de métricas de viaje, mapa de calor geográfico (4 capas, colores propios), análisis de zonas del viaje |
 
 ---
 
@@ -69,21 +68,6 @@ Cada viaje se registra automáticamente:
 
 ---
 
-### Impuesto coche de empresa (v3.45.0)
-Compara la regla del 1 % con el método del libro de ruta y calcula el beneficio en especie — con **tasa para VE dependiente de la fecha** (0,25/0,5/1 %, límite de precio de catálogo según la fecha de compra). Solo coches de empresa, en alemán.
-
-### Libro de ruta a prueba de manipulaciones (v3.47.0)
-Cada cambio de un viaje va a una **cadena hash enlazada y firmada con HMAC** — el historial no puede alterarse sin dejar rastro (GoBD). Verificación de integridad + declaración en el PDF fiscal.
-
-## 📈 Métricas de viaje, mapa de calor y análisis de zonas
-
-- **Métricas de viaje (v3.37)** — tabla ordenable de todos los viajes: duración, distancia, consumo, velocidad y potencia como mín/máx/media; tarjetas de resumen, exportación CSV, alcance hasta «Todas»
-- **Mapa de calor geográfico (v3.38–v3.41)** — mapa con cuatro capas activables por separado: viajes (densidad inicio/fin), cargas, lugares de carga y trayectos (como líneas); periodo seleccionable, color de cada capa ajustable
-- **Análisis de zonas del viaje (v3.39)** — rangos de velocidad, zonas propias (geocercas/lugares de carga) o un tramo libre: valores en tabla + resaltado en el mapa, marcadores de Vmax, potencia máxima, regeneración y paradas
-- **App Hub: apps propias (v3.40)** — los admins crean sus propias web apps (emoji, nombre, URL, nota), categoría «Propias», registro de auditoría
-
----
-
 ## ⚡ Carga
 
 Todas las sesiones de carga se registran automáticamente:
@@ -115,15 +99,6 @@ Si usas OwnTracks para GPS, tres líneas de defensa protegen tus datos:
 
 Configuración paso a paso en el manual bajo `{#owntracks-validation}`.
 
-### Planificador de carga (v3.42.0)
-El **planificador de carga** (navegación **Planificación → Planificador de carga**) elige de la tarifa dinámica (aWATTar/Tibber) las **horas más baratas antes de la salida**, no necesariamente consecutivas. Introduce la carga actual/objetivo, la capacidad de la batería, la potencia de carga y la hora de salida; devuelve la energía a cargar, el tiempo de carga, el coste óptimo y el ahorro frente a cargar de inmediato, además de un gráfico de barras con las horas de carga resaltadas en verde. Solo análisis de la curva de precios: sin acceso al vehículo, funciona sin la Fleet API.
-
-### Reembolso profesional/privado (v3.43.0)
-Para coches de empresa, la facturación divide el coste de carga en casa entre profesional/privado y genera un PDF de reembolso — por **tarifa plana** (§ 3 Nr. 50 EStG alemán, 30/70 €/mes) o **cuota por km** (parte profesional × coste de carga en casa). Solo coches de empresa, en alemán.
-
-### Carga con excedente solar (v3.44.0)
-Carga solo con excedente solar: lee el excedente de un **sensor de Home Assistant** (API REST local) y deriva la corriente de carga recomendada (`excedente ÷ (tensión × fases)`). «Aplicar ahora» fija la corriente e inicia/detiene la carga (Fleet API + clave virtual). Totalmente local, sin nube.
-
 ---
 
 ## 🔋 Batería — Panel de salud (Companion)
@@ -148,9 +123,6 @@ Seis secciones en `/battery`, **totalmente local y solo estadística** (sin IA, 
 Fuentes: `battery_snapshots`, `trips`, `charging_sessions`, más una llamada Open-Meteo única para preacondicionamiento. Persistencia en `battery_anomalies` y `precondition_suggestions` con restricciones UNIQUE (idempotente). El motor Companion se ejecuta cada noche + cada 6 horas.
 
 ---
-
-### Certificado SoH (v3.46.0)
-Certificado de salud de la batería en PDF para devolución de leasing/reventa — autonomía al 100 %, tasa de degradación, previsión hasta el 80 %, opcional SoH en %. Estimación estadística, sin garantía.
 
 ## 🗺️ Planificador de ruta
 

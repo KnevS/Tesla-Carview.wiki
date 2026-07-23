@@ -33,7 +33,6 @@ Tesla Carview covers the full lifecycle of your Tesla — from tracking every tr
 | 🔐 Security | Passkeys, MFA (TOTP), QR-SSO for Tesla browser |
 | 🌍 Multi-Language | DE · EN · FR · ES · TR · EL |
 | 📱 PWA | Installable on home screen, offline shell |
-| 📈 Analytics | Trip metrics table, geo heatmap (4 layers, custom colours), zone analysis in the trip detail |
 
 ---
 
@@ -83,21 +82,6 @@ Setup is in the handbook under `{#owntracks-validation}`, step by step.
 
 ---
 
-### Company-car tax (v3.45.0)
-Compares the 1% rule with the logbook method and computes the taxable benefit — with a **date-dependent EV rate** (0.25/0.5/1%, gross-list-price cap by acquisition date). Company cars only, German-language.
-
-### Tamper-proof logbook (v3.47.0)
-Every trip change lands in an **HMAC-signed linked hash chain** — the change history cannot be silently altered afterwards (GoBD). Integrity check + statement in the tax-office PDF.
-
-## 📈 Trip metrics, heatmap & zone analysis
-
-- **Trip metrics (v3.37)** — sortable table of all trips: duration, distance, consumption, speed and power each as min/max/avg; summary tiles, CSV export, scope up to "All"
-- **Geo heatmap (v3.38–v3.41)** — map with four individually toggleable layers: trips (start/end density), charging sessions, charging spots and routes (as lines); selectable time range, each layer's colour adjustable
-- **Zone analysis in the trip detail (v3.39)** — speed bands, own geofence/charging-spot zones or a freely chosen section: tabular values + map highlighting, hint markers for Vmax, peak power, regeneration and stops
-- **App Hub: custom apps (v3.40)** — admins create their own web apps (emoji, name, URL, note), "Custom" category, audit log
-
----
-
 ## ⚡ Charging
 
 All charging sessions are logged automatically:
@@ -122,15 +106,6 @@ Generate PDF invoices for reimbursement (**Billing → Generate Invoice**). Sele
 - **Charge timeline** — every session opens *"📈 View timeline"*: power and state-of-charge curve over time, key figures (duration, kWh added, avg/peak power, cost) and a labelled estimate of grid draw and charging loss (efficiency assumed per charger type).
 - **Cost by location** — sums per location the number of charges, kWh, total cost and average €/kWh, with a home/away marker.
 - **Cheapest charging windows** — when an electricity price provider (aWattar/Tibber) is connected, shows the current price plus the cheapest 4 h and 8 h window over the next 24 hours, with an hourly grid.
-
-### Charge planner (v3.42.0)
-The **charge planner** (navigation **Planning → Charge Planner**) picks the **cheapest hours before departure** from the dynamic tariff (aWATTar/Tibber) — not necessarily contiguous. Enter current/target charge, battery capacity, charging power and departure time; it returns the energy to add, charging time, optimal cost and the savings versus charging straight away, plus a bar chart with the chosen charging hours highlighted in green. Pure price-curve analysis — no vehicle access, works without the Fleet API.
-
-### Business/private reimbursement (v3.43.0)
-For company cars, the cost billing splits the home-charging cost into business/private and produces a reimbursement PDF — via **flat rate** (German § 3 No. 50 EStG, €30/€70 per month) or **mileage share** (business km share × home-charging cost). Company cars only, German-language.
-
-### Solar surplus charging (v3.44.0)
-Charges only from solar surplus: reads the surplus from a **Home Assistant sensor** (local REST API) and derives the recommended charging current (`surplus ÷ (voltage × phases)`). "Apply now" sets the current and starts/stops charging (Fleet API + virtual key). Fully local, no cloud.
 
 ---
 
@@ -157,9 +132,6 @@ Six sections on `/battery`, **fully local and statistics-only** (no AI, no cloud
 Sources: `battery_snapshots`, `trips`, `charging_sessions`, plus a single Open-Meteo call for preconditioning. Persistence in `battery_anomalies` and `precondition_suggestions` with UNIQUE constraints (idempotent). The companion engine runs nightly + every 6 hours.
 
 ---
-
-### SoH certificate (v3.46.0)
-Battery health certificate as PDF for lease return/resale — range at 100%, degradation rate, projection to 80%, optional SoH in %. Statistical estimate, no warranty.
 
 ## 🗺️ Route Planner
 

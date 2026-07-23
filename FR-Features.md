@@ -33,7 +33,6 @@ Tesla Carview couvre l'ensemble du cycle de vie de votre Tesla — du suivi de c
 | 🔐 Sécurité | Passkeys, MFA (TOTP), QR-SSO pour le navigateur Tesla |
 | 🌍 Multilingue | DE · EN · FR · ES · TR · EL |
 | 📱 PWA | Installable sur l'écran d'accueil, shell hors ligne |
-| 📈 Analyse | Tableau des données de trajet, carte de chaleur géo (4 calques, couleurs personnalisables), analyse par zones du trajet |
 
 ---
 
@@ -73,21 +72,6 @@ Chaque trajet est enregistré automatiquement :
 
 ---
 
-### Fiscalité voiture de fonction (v3.45.0)
-Compare la règle du 1 % à la méthode du carnet de bord et calcule l'avantage en nature — avec un **taux VE dépendant de la date** (0,25/0,5/1 %, plafond du prix catalogue selon la date d'acquisition). Voitures de fonction uniquement, en allemand.
-
-### Carnet de bord infalsifiable (v3.47.0)
-Chaque modification d'un trajet est inscrite dans une **chaîne de hachage chaînée et signée HMAC** — l'historique ne peut être altéré discrètement (GoBD). Vérification d'intégrité + mention dans le PDF fiscal.
-
-## 📈 Données de trajet, carte de chaleur & analyse par zones
-
-- **Données de trajet (v3.37)** — tableau triable de tous les trajets : durée, distance, consommation, vitesse et puissance en min/max/moy ; cartes de synthèse, export CSV, portée jusqu'à « Tous »
-- **Carte de chaleur géo (v3.38–v3.41)** — carte avec quatre calques activables séparément : trajets (densité départ/arrivée), charges, lieux de charge et itinéraires (en lignes) ; période au choix, couleur de chaque calque réglable
-- **Analyse par zones du trajet (v3.39)** — plages de vitesse, zones propres (géorepérages/lieux de charge) ou section libre : valeurs en tableau + mise en évidence sur la carte, repères Vmax, puissance max, régénération et arrêts
-- **App Hub : apps personnalisées (v3.40)** — les admins créent leurs propres web apps (emoji, nom, URL, note), catégorie « Personnalisées », journal d'audit
-
----
-
 ## ⚡ Recharge
 
 Toutes les sessions de recharge sont journalisées :
@@ -121,15 +105,6 @@ Si vous utilisez OwnTracks pour le GPS, trois lignes de défense protègent vos 
 
 Configuration pas à pas dans le manuel sous `{#owntracks-validation}`.
 
-### Planificateur de charge (v3.42.0)
-Le **planificateur de charge** (navigation **Planification → Planificateur de charge**) choisit dans le tarif dynamique (aWATTar/Tibber) les **heures les moins chères avant le départ**, pas forcément consécutives. Saisissez la charge actuelle/cible, la capacité de la batterie, la puissance de charge et l'heure de départ ; il renvoie l'énergie à charger, la durée de charge, le coût optimal et l'économie par rapport à une charge immédiate, ainsi qu'un graphique à barres avec les heures de charge surlignées en vert. Simple analyse de la courbe de prix : sans accès au véhicule, fonctionne sans la Fleet API.
-
-### Remboursement professionnel/privé (v3.43.0)
-Pour les voitures de fonction, la facturation répartit le coût de charge à domicile entre professionnel/privé et génère un PDF de remboursement — par **forfait** (§ 3 Nr. 50 EStG allemand, 30/70 €/mois) ou **quote-part km** (part professionnelle × coût de charge à domicile). Voitures de fonction uniquement, en allemand.
-
-### Charge sur surplus solaire (v3.44.0)
-Ne charge qu'avec le surplus solaire : lit le surplus depuis un **capteur Home Assistant** (API REST locale) et en déduit le courant de charge recommandé (`surplus ÷ (tension × phases)`). « Appliquer » règle le courant et démarre/arrête la charge (Fleet API + clé virtuelle). Entièrement local, sans cloud.
-
 ---
 
 ## 🔋 Batterie — Tableau santé (Companion)
@@ -154,9 +129,6 @@ Six sections sur `/battery`, **entièrement local et purement statistique** (pas
 Sources : `battery_snapshots`, `trips`, `charging_sessions`, plus un appel Open-Meteo unique pour le préconditionnement. Persistance dans `battery_anomalies` et `precondition_suggestions` avec contraintes UNIQUE (idempotent). Le moteur Companion tourne chaque nuit + toutes les 6 heures.
 
 ---
-
-### Certificat SoH (v3.46.0)
-Certificat de santé de la batterie en PDF pour restitution de leasing/revente — autonomie à 100 %, taux de dégradation, prévision jusqu'à 80 %, SoH en % en option. Estimation statistique, sans garantie.
 
 ## 🗺️ Planificateur d'itinéraire
 
