@@ -68,7 +68,7 @@ Her sürüş otomatik olarak kaydedilir:
 ---
 
 ### Şirket aracı vergisi (v3.45.0)
-%1 kuralı ile seyir defteri yöntemini karşılaştırır ve nakdi menfaati hesaplar — **tarihe bağlı EV oranıyla** (%0,25/%0,5/%1, satın alma tarihine göre liste fiyatı sınırı). Yalnızca şirket araçları, Almanca.
+%1 kuralı ile seyir defteri yöntemini karşılaştırır ve nakdi menfaati hesaplar — **tarihe bağlı EV oranıyla** (%0,25/%0,5, satın alma tarihine göre liste fiyatı sınırı). Yalnızca tam elektrikli araçlar (BEV), yalnızca şirket araçları, Almanca.
 
 ### Değiştirilemez seyir defteri (v3.47.0)
 Her sürüş değişikliği **HMAC ile imzalı, zincirli bir hash zincirine** yazılır — geçmiş sonradan fark edilmeden değiştirilemez (GoBD). Bütünlük kontrolü + vergi PDF'inde beyan.

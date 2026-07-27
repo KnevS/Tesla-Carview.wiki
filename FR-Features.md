@@ -74,7 +74,7 @@ Chaque trajet est enregistré automatiquement :
 ---
 
 ### Fiscalité voiture de fonction (v3.45.0)
-Compare la règle du 1 % à la méthode du carnet de bord et calcule l'avantage en nature — avec un **taux VE dépendant de la date** (0,25/0,5/1 %, plafond du prix catalogue selon la date d'acquisition). Voitures de fonction uniquement, en allemand.
+Compare la règle du 1 % à la méthode du carnet de bord et calcule l'avantage en nature — avec un **taux VE dépendant de la date** (0,25/0,5 %, plafond du prix catalogue selon la date d'acquisition). Uniquement les véhicules 100 % électriques (BEV), voitures de fonction uniquement, en allemand.
 
 ### Carnet de bord infalsifiable (v3.47.0)
 Chaque modification d'un trajet est inscrite dans une **chaîne de hachage chaînée et signée HMAC** — l'historique ne peut être altéré discrètement (GoBD). Vérification d'intégrité + mention dans le PDF fiscal.

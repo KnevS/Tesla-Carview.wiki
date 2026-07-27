@@ -115,13 +115,13 @@ PDF-Rechnungen für die Erstattung (z. B. durch den Arbeitgeber) unter **Abrechn
 - **Günstige Ladefenster** — bei verbundenem Strompreis-Anbieter (aWATTar/Tibber) der aktuelle Preis sowie das günstigste 4- und 8-Stunden-Fenster der nächsten 24 Stunden samt Stundenraster.
 
 ### Ladeplaner (v3.42.0)
-Der **Ladeplaner** (Navigation **Planung → Ladeplaner**) wählt aus dem dynamischen Tarif (aWATTar/Tibber) die **günstigsten Stunden bis zur Abfahrt** — auch nicht zusammenhängend. Eingabe von aktuellem/Ziel-Ladestand, Akkukapazität, Ladeleistung und Abfahrtszeit; Ausgabe: nachzuladende Energie, Ladedauer, optimale Kosten und die Ersparnis gegenüber sofortigem Laden, plus ein Balkendiagramm mit grün markierten Ladestunden. Reine Preiskurven-Auswertung — kein Fahrzeug-Zugriff, ohne Fleet-API nutzbar.
+Der **Ladeplaner** (Navigation **Planung → Ladeplaner**) wählt aus dem dynamischen Tarif (aWATTar/Tibber) die **günstigsten Stunden vor der Abfahrt** — nicht zwingend zusammenhängend. Aktuellen/Ziel-Ladestand, Akkukapazität, Ladeleistung und Abfahrtszeit eingeben; zurück kommen Nachladeenergie, Ladedauer, optimale Kosten und die Ersparnis gegenüber sofortigem Laden, plus ein Balkendiagramm mit grün markierten Ladestunden. Reine Preiskurven-Analyse — kein Fahrzeugzugriff, funktioniert ohne Fleet API.
 
 ### Dienstlich/Privat-Erstattung (v3.43.0)
 Für Dienstwagen teilt die Kostenabrechnung die Heimladekosten dienstlich/privat auf und erzeugt ein Erstattungs-PDF — per **Pauschale** (§ 3 Nr. 50 EStG, 30/70 €/Monat) oder **Fahranteil** (dienstlicher km-Anteil × Heimladekosten). Nur Dienstwagen, deutschsprachig.
 
 ### PV-Überschussladen (v3.44.0)
-Lädt nur mit Solarüberschuss: liest den Überschuss aus einem **Home-Assistant-Sensor** (lokale REST-API) und leitet die empfohlene Ladestromstärke ab (`Überschuss ÷ (Spannung × Phasen)`). „Jetzt anwenden" setzt den Ladestrom und startet/stoppt das Laden (Fleet-API + Virtual Key). Rein lokal, kein Cloud-Zwang.
+Lädt nur mit PV-Überschuss: liest den Überschuss von einem **Home-Assistant-Sensor** (lokale REST-API) und leitet die empfohlene Ladestromstärke ab (`Überschuss ÷ (Spannung × Phasen)`). „Jetzt anwenden" setzt die Stromstärke und startet/stoppt den Ladevorgang (Fleet API + Virtual Key). Vollständig lokal, keine Cloud.
 
 ---
 
@@ -152,7 +152,7 @@ Quellen: `battery_snapshots`, `trips`, `charging_sessions`, plus eine externe Op
 ---
 
 ### SoH-Zertifikat (v3.46.0)
-Batterie-Gesundheitszertifikat als PDF für Leasingrückgabe/Wiederverkauf — Reichweite bei 100 %, Degradationsrate, Prognose bis 80 %, optional SoH in %. Statistische Schätzung, keine Gewährleistung.
+Batterie-Gesundheitszertifikat als PDF für Leasingrückgabe/Wiederverkauf — Reichweite bei 100 %, Degradationsrate, Prognose bis 80 %, optional SoH in %. Statistische Schätzung, ohne Gewährleistung.
 
 ## 🗺️ Routenplaner
 

@@ -70,7 +70,7 @@ Cada viaje se registra automáticamente:
 ---
 
 ### Impuesto coche de empresa (v3.45.0)
-Compara la regla del 1 % con el método del libro de ruta y calcula el beneficio en especie — con **tasa para VE dependiente de la fecha** (0,25/0,5/1 %, límite de precio de catálogo según la fecha de compra). Solo coches de empresa, en alemán.
+Compara la regla del 1 % con el método del libro de ruta y calcula el beneficio en especie — con **tasa para VE dependiente de la fecha** (0,25/0,5 %, límite de precio de catálogo según la fecha de compra). Solo vehículos totalmente eléctricos (BEV), solo coches de empresa, en alemán.
 
 ### Libro de ruta a prueba de manipulaciones (v3.47.0)
 Cada cambio de un viaje va a una **cadena hash enlazada y firmada con HMAC** — el historial no puede alterarse sin dejar rastro (GoBD). Verificación de integridad + declaración en el PDF fiscal.
