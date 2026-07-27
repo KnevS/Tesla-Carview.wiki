@@ -163,9 +163,13 @@ Planifica rutas con antelación y envíalas directamente a la navegación del Te
 - **Enrutamiento OSRM** — motor open-source, sin cuenta necesaria
 - **SoC estimado de llegada** — basado en tu consumo real
 - **Superposición de cargadores** — estaciones de carga rápida (CCS, CHAdeMO, Tesla) via OpenChargeMap
+- **Filtro por operador** — cuando se encuentran varios operadores, una barra de filtros permite limitarse a uno; afecta tanto al mapa como al cálculo automático del plan de carga
+- **Comentarios de la comunidad** — al hacer clic en una estación se cargan hasta tres comentarios recientes de usuarios de OpenChargeMap (autor, fecha, texto)
 - **Enviar al Tesla** — un toque envía el destino a la navegación del vehículo
 - **Guardar rutas** — rutas favoritas para acceso rápido
 - **Alternativa ABRP** — enlace opcional a A Better Route Planner
+- **Pronóstico de kWh y tiempo total** — cada parada de carga muestra la energía estimada añadida en kWh además del tiempo, con un total para toda la ruta; con un plan de carga activo se muestra también el tiempo total del viaje (conducción + carga + pausas) y un desglose por tramos
+- **Planificar pausas** — añade una o varias pausas con etiqueta y duración opcionales; se incorporan a la hora de llegada/salida calculada y a la exportación ICS. Solo para la sesión actual, no se guardan con las rutas guardadas
 
 ---
 

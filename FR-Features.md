@@ -170,9 +170,13 @@ Planifiez vos trajets à l'avance et envoyez-les directement à la navigation Te
 - **Routage OSRM** — moteur open-source, aucun compte requis
 - **SoC estimé à l'arrivée** — basé sur votre consommation réelle
 - **Overlay bornes** — stations de charge rapide (CCS, CHAdeMO, Tesla) via OpenChargeMap
+- **Filtre par opérateur** — quand plusieurs opérateurs sont trouvés, une barre de filtres permet de se limiter à un seul ; agit à la fois sur la carte et sur le calcul automatique du plan de recharge
+- **Commentaires de la communauté** — cliquer sur une borne charge jusqu'à trois commentaires récents d'utilisateurs OpenChargeMap (auteur, date, texte)
 - **Envoyer au Tesla** — un tap envoie la destination à la navigation du véhicule
 - **Sauvegarder les itinéraires** — routes favorites pour un accès rapide
 - **Repli ABRP** — lien optionnel vers A Better Route Planner
+- **Prévision kWh et temps total** — chaque arrêt de recharge affiche l'énergie estimée ajoutée en kWh en plus de la durée, avec un total pour l'itinéraire entier ; avec un plan de recharge actif, le temps de trajet total (conduite + recharge + pauses) et un détail par tronçon s'affichent également
+- **Planifier des pauses** — ajoutez une ou plusieurs pauses avec libellé et durée optionnels ; intégrées à l'heure d'arrivée/de départ calculée et à l'export ICS. Uniquement pour la session en cours, non sauvegardées avec les itinéraires enregistrés
 
 ---
 

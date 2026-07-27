@@ -156,9 +156,13 @@ Sürüşlerinizi önceden planlayın ve doğrudan Tesla navigasyonuna gönderin:
 - **OSRM yönlendirme** — hesap gerektirmeyen açık kaynak motor
 - **Tahmini varış SoC** — gerçek tüketiminize dayalı
 - **Şarjör katmanı** — hızlı şarj istasyonları (CCS, CHAdeMO, Tesla) OpenChargeMap üzerinden
+- **Operatör filtresi** — birden fazla operatör bulunduğunda, çip çubuğu belirli bir operatöre filtrelemeyi sağlar; hem harita görünümünü hem de otomatik şarj planı hesaplamasını etkiler
+- **Topluluk yorumları** — bir şarj istasyonuna tıklamak en fazla üç güncel OpenChargeMap kullanıcı yorumunu yükler (yazar, tarih, metin)
 - **Tesla'ya gönder** — bir dokunuşla araç navigasyonuna gönder
 - **Rota kaydetme** — sık kullanılan rotalar için hızlı erişim
 - **ABRP yedeği** — A Better Route Planner'a isteğe bağlı bağlantı
+- **kWh tahmini ve toplam süre** — her şarj durağı, süreye ek olarak tahmini eklenen enerjiyi kWh cinsinden ve tüm rota için bir toplamı gösterir; aktif bir şarj planıyla toplam seyahat süresi (sürüş + şarj + molalar) ve bölüm bazlı döküm de gösterilir
+- **Mola planlama** — isteğe bağlı etiket ve süreyle bir veya birden fazla mola ekleyin; hesaplanan varış/kalkış saatine ve ICS dışa aktarımına yansır. Yalnızca geçerli oturum için, kaydedilen rotalarla birlikte saklanmaz
 
 ---
 

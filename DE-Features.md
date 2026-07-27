@@ -75,7 +75,7 @@ Setup ist im Handbuch unter `{#owntracks-validation}` Schritt-für-Schritt erkl�
 ---
 
 ### Dienstwagen-Versteuerung (v3.45.0)
-Vergleicht 1-%-Regel und Fahrtenbuchmethode und rechnet den geldwerten Vorteil — mit **datumsabhängigem E-Fahrzeug-Satz** (0,25/0,5/1 %, Bruttolistenpreis-Grenze nach Anschaffungsdatum). Nur Dienstwagen, deutschsprachig.
+Vergleicht 1-%-Regel und Fahrtenbuchmethode und rechnet den geldwerten Vorteil — mit **datumsabhängigem E-Fahrzeug-Satz** (0,25/0,5 %, Bruttolistenpreis-Grenze nach Anschaffungsdatum). Nur reine E-Fahrzeuge (BEV), nur Dienstwagen, deutschsprachig.
 
 ### Manipulationssicheres Fahrtenbuch (v3.47.0)
 Jede Fahrt-Änderung landet in einer **HMAC-signierten, verketteten Hash-Chain** — die Änderungshistorie ist nachträglich nicht unbemerkt veränderbar (GoBD). Integritäts-Prüfung + Aussage im Finanzamt-PDF.
@@ -165,13 +165,17 @@ Routen im Voraus planen und direkt an die Tesla-Navigation senden:
 - **Ankunfts-SoC** — berechnet den Akkustand am Ziel basierend auf deinem echten Verbrauch
 - **Persönliche Reichweite statt WLTP (v3.29)** — der prognostizierte Ankunfts-Ladestand stammt aus deinem eigenen, temperatur-abhängigen Verbrauch (Trip-Historie), nicht aus der WLTP-Reichweite; bei bekannter Ziel-Temperatur werden nur Fahrten aus einem ±7-°C-Fenster herangezogen. Zusätzlich: Vertrauensband, Datenbasis-Angabe und „Könnte knapp werden"-Warnung. Reine Statistik; ohne genügend Trips greift die bisherige WLTP-Schätzung
 - **Ladestation-Overlay** — zeigt Schnellladestationen (CCS, CHAdeMO, Tesla) entlang der Route via OpenChargeMap
+- **Anbieter-Filter** — bei mehreren gefundenen Ladenetz-Betreibern lässt eine Chip-Leiste auf einen bestimmten Anbieter filtern; wirkt auf Kartenanzeige und automatische Ladeplan-Berechnung
+- **Community-Kommentare** — ein Klick auf eine Ladestation lädt bis zu drei aktuelle OpenChargeMap-Nutzerkommentare nach (Autor, Datum, Text) — oft mit Hinweisen zur Ausstattung vor Ort wie Sauberkeit der Toiletten
 - **An Tesla senden** — ein Tipp übermittelt das Ziel an die Fahrzeugnavigation
 - **Routen speichern & laden** — Lieblingsrouten für schnellen Zugriff speichern
 - **ABRP-Fallback** — optionaler Link zu A Better Route Planner mit vorausgefülltem Ziel
-- **Intelligente Ladeplanung** — fügt automatisch Ladestopps ein wenn die Strecke den Akku überschreitet; jeder Stopp zeigt geschätzte Ladezeit, Ladertyp und SoC bei An-/Abfahrt
+- **Intelligente Ladeplanung** — fügt automatisch Ladestopps ein wenn die Strecke den Akku überschreitet; jeder Stopp zeigt geschätzte Ladezeit, geschätzte nachgeladene kWh, Ladertyp und SoC bei An-/Abfahrt, dazu eine Gesamt-kWh-Summe über die Route
 - **Abfahrts-SoC** — auto-befüllt aus Live-Fahrzeugdaten (Ad-hoc) oder manuell eingebar (geplante Abfahrt mit geschätztem Ladestand)
 - **Ziel-SoC** — konfigurierbarer Mindest-Ladestand am Zielort (Standard 20%)
 - **Lade-Ziel je Stopp** — wie voll aufladen an jedem Ladestopp (Standard 80%)
+- **Gesamtreisezeit & Teilstrecken** — bei aktivem Ladeplan zeigt die Routeninfo zusätzlich die Gesamtreisezeit (Fahren + Laden + Pausen); bei gesetzten Zwischenstopps listet eine Teilstrecken-Aufschlüsselung Distanz und Dauer je Segment
+- **Pausen einplanen** — eine oder mehrere Pausen mit optionaler Bezeichnung und Dauer hinzufügen; fließt in die berechnete Ankunfts-/Abfahrtszeit und den ICS-Export ein. Gilt nur für die aktuelle Sitzung, wird nicht mit gespeicherten Routen mitgespeichert
 - **Wetter entlang der Route** — Temperatur, Niederschlag, Wind (Open-Meteo, kostenlos)
 - **Verkehrshinweise** — Staumeldungen via HERE Maps (optionaler API-Key)
 - **Blitzer-Overlay** — Radar-/Kamera-Warnungen aus OpenStreetMap (Rechtshinweis wird angezeigt)

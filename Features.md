@@ -84,7 +84,7 @@ Setup is in the handbook under `{#owntracks-validation}`, step by step.
 ---
 
 ### Company-car tax (v3.45.0)
-Compares the 1% rule with the logbook method and computes the taxable benefit — with a **date-dependent EV rate** (0.25/0.5/1%, gross-list-price cap by acquisition date). Company cars only, German-language.
+Compares the 1% rule with the logbook method and computes the taxable benefit — with a **date-dependent EV rate** (0.25/0.5%, gross-list-price cap by acquisition date). Pure electric vehicles (BEV) only, company cars only, German-language.
 
 ### Tamper-proof logbook (v3.47.0)
 Every trip change lands in an **HMAC-signed linked hash chain** — the change history cannot be silently altered afterwards (GoBD). Integrity check + statement in the tax-office PDF.
@@ -171,13 +171,17 @@ Plan routes before you drive and send them directly to your Tesla's navigation:
 - **OSRM routing** — open-source routing engine, no account needed
 - **Estimated arrival SoC** — calculates battery level at destination based on your real consumption history
 - **Charger overlay** — shows fast-charging stations (CCS, CHAdeMO, Tesla) along the route via OpenChargeMap
+- **Provider filter** — when multiple charging-network operators are found, a chip bar lets you filter to a specific one; affects both the map display and the automatic charging-plan calculation
+- **Community comments** — clicking a charging station lazy-loads up to three recent OpenChargeMap user comments (author, date, text) — often mentions amenity details like restroom cleanliness
 - **Send to Tesla** — one tap sends the destination to the car's navigation
 - **Save & reload routes** — store favourite routes for quick access
 - **ABRP fallback** — optional link to A Better Route Planner with pre-filled destination
-- **Intelligent charging stop planning** — automatically inserts charging stops when the route exceeds your battery range; each stop shows estimated charging time, charger type, and SoC at arrival/departure
+- **Intelligent charging stop planning** — automatically inserts charging stops when the route exceeds your battery range; each stop shows estimated charging time, estimated kWh added, charger type, and SoC at arrival/departure, plus a route-level total kWh
 - **Departure SoC** — auto-filled from live vehicle data (ad-hoc trips) or enter manually (scheduled departure with estimated SoC at that time)
 - **Target arrival SoC** — configure the minimum SoC at your destination (default 20%)
 - **Charge-to SoC per stop** — set how full to charge at each stop (default 80%) to balance speed vs. range
+- **Total trip time & legs** — once a charging plan is active, shows total trip time (driving + charging + breaks); with waypoints set, a leg-by-leg breakdown lists distance and duration per segment
+- **Planning breaks** — add one or more breaks with an optional label and duration; flows into the calculated arrival/departure time and the ICS export. Session-only, not saved with stored routes
 - **Weather along route** — temperature, precipitation, wind (Open-Meteo, free)
 - **Traffic alerts** — congestion warnings via HERE Maps (optional API key)
 - **Speed camera overlay** — radar/camera warnings from OpenStreetMap (legal note shown)
