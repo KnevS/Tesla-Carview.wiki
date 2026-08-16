@@ -177,3 +177,20 @@ docker compose -f docker-compose.prod.yml up -d --build
 → Loglara bak: `docker compose -f /opt/tesla-carview/docker-compose.prod.yml logs`
 
 **Daha fazla yardım** → [Sorun Giderme](TR-Troubleshooting) | [Bir sorun bildir](https://github.com/KnevS/Tesla-Carview/issues)
+
+---
+
+## Sunucu yerine Windows PC (v3.53.0’tan itibaren)
+
+Uygulama tamamen Linux konteynerlerinde çalışır — Windows yalnızca ana makinedir. **WSL2 modundaki Docker Desktop** ile aynı yığın başlar. `deploy/setup.sh` betiği orada çalışmaz (bash, apt, systemd, certbot); yerine `deploy\setup-windows.ps1` vardır.
+
+```powershell
+git clone https://github.com/KnevS/Tesla-Carview.git
+cd Tesla-Carview
+powershell -ExecutionPolicy Bypass -File .\deploy\setup-windows.ps1
+```
+
+İki kısıt, ikisi de ölçüldü: **araç komutları çalışmaz** (`tesla-http-proxy` bir Linux bind mount’u ve sabit bir UID ister) ve proxy’yi yine de çalıştıranlar `TESLA_PROXY_BASE` ayarlamalıdır — Docker Desktop altında `host.docker.internal`, proxy konteyneri yerine ana makine ağ geçidini gösterir. Okuma tarafındaki her şey eksiksiz çalışır.
+
+Windows **CI’da denetlenmez**. Tam açıklama: `docs/02-deployment.tr.md`, „Windows (Docker Desktop)" bölümü.
+

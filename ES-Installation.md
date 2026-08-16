@@ -177,3 +177,20 @@ docker compose -f docker-compose.prod.yml up -d --build
 → Revisa los logs: `docker compose -f /opt/tesla-carview/docker-compose.prod.yml logs`
 
 **Más ayuda** → [Solución de problemas](ES-Troubleshooting) | [Abrir un issue](https://github.com/KnevS/Tesla-Carview/issues)
+
+---
+
+## PC con Windows en lugar de un servidor (desde v3.53.0)
+
+La aplicación se ejecuta por completo en contenedores Linux — Windows solo es el anfitrión. Con **Docker Desktop en modo WSL2** arranca el mismo stack. El script `deploy/setup.sh` no funciona ahí (bash, apt, systemd, certbot); en su lugar está `deploy\setup-windows.ps1`.
+
+```powershell
+git clone https://github.com/KnevS/Tesla-Carview.git
+cd Tesla-Carview
+powershell -ExecutionPolicy Bypass -File .\deploy\setup-windows.ps1
+```
+
+Dos limitaciones, ambas medidas: **los comandos al vehículo no funcionan** (`tesla-http-proxy` necesita un bind mount de Linux y un UID fijo) y, si aun así ejecutas el proxy, debes poner `TESLA_PROXY_BASE` — bajo Docker Desktop `host.docker.internal` apunta a la puerta de enlace del anfitrión en vez de al contenedor del proxy. Todo lo de lectura funciona por completo.
+
+Windows **no se comprueba en CI**. Descripción completa: `docs/02-deployment.es.md`, sección «Windows (Docker Desktop)».
+

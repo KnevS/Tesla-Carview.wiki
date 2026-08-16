@@ -198,3 +198,20 @@ docker compose -f docker-compose.prod.yml up -d --build
 ---
 
 *Dieses Wiki wird automatisch aus dem Repository generiert. Zuletzt aktualisiert: siehe [Commits](https://github.com/KnevS/Tesla-Carview/commits/main).*
+
+---
+
+## Windows-PC statt Server (ab v3.53.0)
+
+Die Anwendung läuft vollständig in Linux-Containern — Windows ist nur der Host. Mit **Docker Desktop im WSL2-Modus** startet derselbe Stack. Das Setup-Skript `deploy/setup.sh` funktioniert dort nicht (bash, apt, systemd, certbot); an seiner Stelle steht `deploy\setup-windows.ps1`.
+
+```powershell
+git clone https://github.com/KnevS/Tesla-Carview.git
+cd Tesla-Carview
+powershell -ExecutionPolicy Bypass -File .\deploy\setup-windows.ps1
+```
+
+Zwei Einschränkungen, beide gemessen: **Fahrzeugbefehle funktionieren nicht** (der `tesla-http-proxy` braucht einen Linux-Bind-Mount und eine feste UID), und wer den Proxy doch betreibt, muss `TESLA_PROXY_BASE` setzen — unter Docker Desktop zeigt `host.docker.internal` auf das Host-Gateway statt auf den Proxy-Container. Alles Lesende ist vollständig nutzbar.
+
+Windows wird **nicht in der CI geprüft**. Vollständige Beschreibung: `docs/02-deployment.md`, Abschnitt „Windows (Docker Desktop)".
+
