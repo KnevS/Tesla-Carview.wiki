@@ -246,6 +246,22 @@ fail2ban-client status sshd
 
 ---
 
+## Las páginas se cargan a medias: solo ayuda recargar
+
+Típico: se puede hacer clic en una opción del menú, pero la página queda vacía o a medias; tras `F5` está todo. Especialmente frecuente **justo después de hacer zoom en un mapa**.
+
+La causa casi siempre es un límite de tasa demasiado estricto en el proxy inverso situado delante. Un zoom del mapa carga 50–150 teselas por `/api/tiles/`, y un cambio de página lanza 15–26 peticiones. Si ambos comparten una ráfaga pequeña, el resto recibe HTTP 429: la aplicación muestra brevemente abajo a la derecha «el servidor está limitando las solicitudes» y, desde la v3.52.4, las reintenta por su cuenta.
+
+Comprobación (40 peticiones en paralelo deberían devolver todas 200):
+
+```bash
+for i in $(seq 1 40); do curl -s -o /dev/null -w '%{http_code} ' https://tu-dominio.com/api/health & done; wait; echo
+```
+
+La respuesta indica de dónde viene el 429: cabecera `x-retry-in` → Traefik, página de error HTML → nginx (`limit_req`), `ratelimit-limit`/`ratelimit-remaining` → la propia aplicación. Los valores recomendados y las plantillas están en `docs/02-deployment.es.md`, sección «Funcionamiento detrás de un proxy inverso propio».
+
+---
+
 ## ¿Sigues atascado?
 
 1. Comprueba los [Issues de GitHub](https://github.com/KnevS/Tesla-Carview/issues) — alguien puede haber tenido el mismo problema

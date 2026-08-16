@@ -244,6 +244,22 @@ fail2ban-client status sshd
 
 ---
 
+## Pages load incompletely — only a reload helps
+
+Typical: a menu item is clickable, but the page stays empty or half-filled; after `F5` everything is there. Especially common **right after zooming a map**.
+
+The cause is almost always a rate limit that is too tight on the reverse proxy in front. A map zoom loads 50–150 tiles via `/api/tiles/`, a page change fires 15–26 API requests. If both share one small burst, the rest gets HTTP 429 — the app then briefly shows "the server is throttling requests" in the bottom right and, as of v3.52.4, retries them itself.
+
+Check (40 parallel requests should all return 200):
+
+```bash
+for i in $(seq 1 40); do curl -s -o /dev/null -w '%{http_code} ' https://your-domain.com/api/health & done; wait; echo
+```
+
+The response tells you where the 429 came from: `x-retry-in` header → Traefik, HTML error page → nginx (`limit_req`), `ratelimit-limit`/`ratelimit-remaining` → the app itself. Recommended values and ready-made templates are in `docs/02-deployment.en.md`, section "Running behind your own reverse proxy".
+
+---
+
 ## Still stuck?
 
 1. Check the [GitHub Issues](https://github.com/KnevS/Tesla-Carview/issues) — someone may have had the same problem

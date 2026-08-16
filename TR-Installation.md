@@ -104,6 +104,8 @@ Sihirbaz sana bir dizi soru sorar:
 
 > **Deployment mode:** The setup script asks whether you have an existing reverse proxy (nginx, Caddy, Traefik). Choose **Proxy mode** to skip nginx installation. In that case, forward requests to `http://127.0.0.1:8080` in your existing proxy.
 
+> ⚠️ **In proxy mode you must also reproduce the rate limits** — `setup.sh` creates no nginx configuration in this mode. Recommended: `/api/auth/login` 10/min burst 3, `/api/tiles/` 1200/min burst 300, `/api/` (rest) 120/min **burst ≥ 60**. The more specific path has to win — otherwise a single map zoom (50–150 tiles) locks out the entire API. Templates: `deploy/nginx-host.conf.template`, `deploy/traefik-dynamic.example.yml`.
+
 
 Betik daha sonra otomatik olarak:
 1. Docker, nginx, certbot, fail2ban kurar

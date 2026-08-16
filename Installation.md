@@ -112,6 +112,16 @@ In **Proxy mode**, add this to your existing proxy config:
 proxy_pass http://127.0.0.1:8080;
 ```
 
+> ⚠️ **In proxy mode you have to reproduce the rate limits yourself** — `setup.sh` creates no nginx configuration in this mode. If they are missing or too tight, the app runs into HTTP 429: half-loaded pages that only a reload appears to fix.
+>
+> | Path | Recommendation | Why |
+> |---|---|---|
+> | `/api/auth/login` | 10/min, burst 3 | Brute-force protection |
+> | `/api/tiles/` | 1200/min, burst 300 | One map zoom loads 50–150 tiles at once |
+> | `/api/` (rest) | 120/min, **burst ≥ 60** | One page change fires 15–26 requests |
+>
+> The more specific path has to win — otherwise a single map zoom locks out the entire API. Templates: `deploy/nginx-host.conf.template` and `deploy/traefik-dynamic.example.yml`.
+
 The script then automatically (Direct mode):
 1. Installs Docker, nginx, certbot, fail2ban
 2. Gets a Let's Encrypt SSL certificate for your domain

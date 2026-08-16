@@ -246,6 +246,22 @@ fail2ban-client status sshd
 
 ---
 
+## Sayfalar eksik yükleniyor — yalnızca yeniden yükleme işe yarıyor
+
+Tipik durum: bir menü öğesine tıklanabiliyor ama sayfa boş ya da yarım kalıyor; `F5` sonrası her şey geliyor. Özellikle **bir haritada yakınlaştırmadan hemen sonra** sık görülür.
+
+Neden hemen her zaman öndeki ters proxy’de fazla dar bir hız sınırıdır. Bir harita yakınlaştırması `/api/tiles/` üzerinden 50–150 döşeme yükler, bir sayfa geçişi 15–26 istek gönderir. İkisi küçük bir burst’ü paylaşırsa geri kalanı HTTP 429 alır — uygulama sağ altta kısa süre „sunucu istekleri kısıtlıyor" gösterir ve v3.52.4’ten beri istekleri kendisi yineler.
+
+Kontrol (40 paralel istek hepsi 200 döndürmeli):
+
+```bash
+for i in $(seq 1 40); do curl -s -o /dev/null -w '%{http_code} ' https://alan-adiniz.com/api/health & done; wait; echo
+```
+
+429’un nereden geldiğini yanıt söyler: `x-retry-in` başlığı → Traefik, HTML hata sayfası → nginx (`limit_req`), `ratelimit-limit`/`ratelimit-remaining` → uygulamanın kendisi. Önerilen değerler ve hazır şablonlar `docs/02-deployment.tr.md`, „Kendi ters proxy’niz arkasında çalıştırma" bölümünde.
+
+---
+
 ## Hâlâ takılı mısın?
 
 1. [GitHub Issues](https://github.com/KnevS/Tesla-Carview/issues)'a bak — biri aynı sorunu yaşamış olabilir

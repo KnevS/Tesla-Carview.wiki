@@ -251,6 +251,22 @@ Alle sicherheitsrelevanten Ereignisse werden protokolliert:
 
 ---
 
+## Seiten laden unvollständig — nur ein Neuladen hilft
+
+Typisch: Ein Menüpunkt lässt sich anklicken, die Seite bleibt aber leer oder halb gefüllt; nach `F5` ist alles da. Besonders häufig **direkt nach dem Zoomen einer Karte**.
+
+Ursache ist fast immer ein zu enges Rate-Limit am vorgelagerten Reverse-Proxy. Ein Karten-Zoom lädt 50–150 Kacheln über `/api/tiles/`, ein Seitenwechsel 15–26 API-Anfragen. Teilen sich beide einen knappen Burst, bekommt der Rest HTTP 429 — die App zeigt dann unten rechts kurz „Server drosselt gerade Anfragen" und wiederholt die Anfragen ab v3.52.4 selbst.
+
+Prüfen (40 parallele Anfragen sollten alle 200 liefern):
+
+```bash
+for i in $(seq 1 40); do curl -s -o /dev/null -w '%{http_code} ' https://deine-domain.de/api/health & done; wait; echo
+```
+
+Woher das 429 kommt, verrät die Antwort: `x-retry-in`-Header → Traefik, HTML-Fehlerseite → nginx (`limit_req`), `ratelimit-limit`/`ratelimit-remaining` → die App selbst. Empfohlene Werte und fertige Vorlagen stehen in `docs/02-deployment.md`, Abschnitt „Betrieb hinter einem eigenen Reverse-Proxy".
+
+---
+
 ## Immer noch nicht gelöst?
 
 1. Die [GitHub Issues](https://github.com/KnevS/Tesla-Carview/issues) prüfen — jemand anderes hatte möglicherweise dasselbe Problem

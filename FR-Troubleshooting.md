@@ -246,6 +246,22 @@ fail2ban-client status sshd
 
 ---
 
+## Les pages se chargent à moitié — seul un rechargement aide
+
+Typique : une entrée de menu est cliquable, mais la page reste vide ou à moitié remplie ; après `F5`, tout est là. Particulièrement fréquent **juste après un zoom sur une carte**.
+
+La cause est presque toujours une limite de débit trop stricte sur le proxy inverse placé devant. Un zoom sur la carte charge 50–150 tuiles via `/api/tiles/`, un changement de page déclenche 15–26 requêtes. Si les deux partagent un petit burst, le reste reçoit un HTTP 429 — l'application affiche alors brièvement « le serveur limite les requêtes » en bas à droite et, depuis la v3.52.4, les relance elle-même.
+
+Vérification (40 requêtes en parallèle devraient toutes renvoyer 200) :
+
+```bash
+for i in $(seq 1 40); do curl -s -o /dev/null -w '%{http_code} ' https://votre-domaine.fr/api/health & done; wait; echo
+```
+
+La réponse indique d'où vient le 429 : en-tête `x-retry-in` → Traefik, page d'erreur HTML → nginx (`limit_req`), `ratelimit-limit`/`ratelimit-remaining` → l'application elle-même. Les valeurs recommandées et les modèles se trouvent dans `docs/02-deployment.fr.md`, section « Exploitation derrière votre propre proxy inverse ».
+
+---
+
 ## Toujours bloqué ?
 
 1. Consultez les [Issues GitHub](https://github.com/KnevS/Tesla-Carview/issues) — quelqu'un a peut-être eu le même problème

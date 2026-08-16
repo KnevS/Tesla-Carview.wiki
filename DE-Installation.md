@@ -114,6 +114,16 @@ Im **Proxy-Modus** folgendes in die bestehende Proxy-Konfiguration eintragen:
 proxy_pass http://127.0.0.1:8080;
 ```
 
+> ⚠️ **Im Proxy-Modus musst du die Rate-Limits selbst nachbauen** — `setup.sh` legt in diesem Modus keine nginx-Konfiguration an. Fehlen sie oder sind sie zu eng, läuft die App in HTTP 429: halb geladene Seiten, die scheinbar nur ein Neuladen repariert.
+>
+> | Pfad | Empfehlung | Warum |
+> |---|---|---|
+> | `/api/auth/login` | 10/min, Burst 3 | Brute-Force-Schutz |
+> | `/api/tiles/` | 1200/min, Burst 300 | Ein Karten-Zoom lädt 50–150 Kacheln auf einmal |
+> | `/api/` (Rest) | 120/min, **Burst ≥ 60** | Ein Seitenwechsel feuert 15–26 Anfragen |
+>
+> Der spezifischere Pfad muss gewinnen — sonst sperrt ein einziger Karten-Zoom die gesamte API aus. Vorlagen: `deploy/nginx-host.conf.template` und `deploy/traefik-dynamic.example.yml`.
+
 Das Skript erledigt dann automatisch (Modus Direkt):
 1. Docker, nginx, certbot, fail2ban installieren
 2. Let's Encrypt SSL-Zertifikat für deine Domain holen
