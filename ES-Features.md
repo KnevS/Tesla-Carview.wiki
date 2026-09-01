@@ -61,6 +61,14 @@ Cada viaje se registra automáticamente:
 - Nivel de batería al inicio/fin
 - Clasificación del viaje (privado / trabajo / negocio)
 
+
+### Filtro de periodo y selección (v3.54.0 / v3.56.0)
+Sobre la lista de viajes, una **barra de periodo** ofrece selección rápida (7 días, 30 días, este mes, mes pasado, este año) o límites libres desde/hasta. Al lado está el total del periodo: **kilómetros, energía consumida (kWh) y número de viajes** — calculado en el servidor sobre todos los viajes del periodo, no solo sobre la página cargada. Si algunos viajes no tienen valor de energía (viajes solo con GPS), la cifra en kWh lleva un `*` e indica de cuántos viajes procede.
+
+El modo **Seleccionar** añade una casilla por viaje y «todos los cargados», y suma los viajes marcados en la parte inferior: número, distancia, energía, consumo medio y tiempo de conducción.
+
+El consumo medio se calcula ponderado (energía total ÷ distancia total), así que un trayecto de 400 m no puede distorsionarlo.
+
 ### Diario conforme BMF
 - Campos de socio comercial y propósito del viaje
 - Numeración secuencial y función de bloqueo

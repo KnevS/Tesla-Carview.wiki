@@ -52,6 +52,14 @@ Jede Fahrt wird automatisch aufgezeichnet:
 - Akkustand bei Start/Ende
 - Fahrttyp (privat / Arbeitsweg / dienstlich)
 
+
+### Zeitraum-Filter und Markierung (v3.54.0 / v3.56.0)
+Über der Fahrtenliste bietet eine **Zeitraum-Leiste** Schnellwahl (7 Tage, 30 Tage, dieser Monat, letzter Monat, dieses Jahr) oder freie Von/Bis-Grenzen. Daneben steht die Summe des Zeitraums: **Kilometer, verbrauchte Energie (kWh) und Fahrtenzahl** — serverseitig über alle Fahrten des Zeitraums gerechnet, nicht nur über die geladene Seite, „Mehr laden" ändert sie also nicht. Fehlt einzelnen Fahrten der Energiewert (reine GPS-Fahrten), trägt die kWh-Zahl ein `*` und nennt, aus wie vielen Fahrten sie stammt.
+
+Der Modus **Markieren** ergänzt ein Häkchen je Fahrt sowie „Alle geladenen" und summiert die markierten Fahrten am unteren Bildschirmrand: Anzahl, Strecke, Energie, Ø-Verbrauch und Fahrzeit. Praktisch, wenn die Fahrten einer Dienstreise nicht sauber in einen Kalenderzeitraum fallen.
+
+Der Ø-Verbrauch wird gewichtet gerechnet (Gesamtenergie ÷ Gesamtstrecke) — eine 400-Meter-Fahrt mit Vorklimatisierung kann ihn damit nicht mehr verzerren.
+
 ### BMF-konformes Fahrtenbuch
 Das Fahrtenbuch erfüllt die Anforderungen des deutschen Finanzamts:
 - Geschäftspartner- und Zweck-Felder

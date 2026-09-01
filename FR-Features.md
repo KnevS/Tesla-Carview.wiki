@@ -63,6 +63,14 @@ Chaque trajet est enregistré automatiquement :
 - Niveau de batterie au départ/arrivée
 - Classification du trajet (privé / domicile-travail / professionnel)
 
+
+### Filtre de période et sélection (v3.54.0 / v3.56.0)
+Au-dessus de la liste des trajets, une **barre de période** propose des choix rapides (7 jours, 30 jours, ce mois-ci, mois dernier, cette année) ou des bornes libres du/au. À côté figure le total de la période : **kilomètres, énergie consommée (kWh) et nombre de trajets** — calculé côté serveur sur tous les trajets de la période, pas seulement sur la page chargée. Si certains trajets n'ont pas de valeur d'énergie (trajets GPS seuls), le chiffre en kWh porte un `*` et indique sur combien de trajets il repose.
+
+Le mode **Sélectionner** ajoute une case par trajet ainsi que « tous les chargés », et additionne les trajets cochés en bas de l'écran : nombre, distance, énergie, consommation moyenne et temps de conduite.
+
+La consommation moyenne est pondérée (énergie totale ÷ distance totale) : un trajet de 400 m ne peut donc plus la fausser.
+
 ### Journal de bord conforme BMF
 - Champs partenaire commercial et objet du trajet
 - Numérotation séquentielle

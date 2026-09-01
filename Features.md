@@ -61,6 +61,14 @@ Every drive is automatically recorded with:
 - Battery level at start/end
 - Trip type classification (private / commute / business)
 
+
+### Period filter and selection (v3.54.0 / v3.56.0)
+Above the trip list, a **period bar** offers quick presets (7 days, 30 days, this month, last month, this year) or free from/to bounds. Next to it stands the period total: **distance, energy used (kWh) and trip count** — calculated on the server across every trip in the period, not just the loaded page, so "load more" never changes it. When some trips carry no energy value (GPS-only trips), the kWh figure is marked with `*` and names the ratio it covers.
+
+**Select** mode adds a checkbox per trip plus "all loaded", and sums the ticked trips at the bottom of the screen: count, distance, energy, average consumption and driving time. Useful when the trips of one business journey don't fall neatly into a calendar period.
+
+Average consumption is weighted (total energy ÷ total distance), so a 400 m trip with preconditioning cannot distort it.
+
 ### BMF-compliant logbook
 The trip logbook meets German tax office (Finanzamt/BMF) requirements:
 - Business partner and trip purpose fields

@@ -59,6 +59,14 @@ Her sürüş otomatik olarak kaydedilir:
 - Başlangıç/bitiş batarya seviyesi
 - Seyahat tipi (özel / işe gidiş / iş)
 
+
+### Dönem filtresi ve seçim (v3.54.0 / v3.56.0)
+Yolculuk listesinin üzerindeki **dönem çubuğu** hızlı seçim (7 gün, 30 gün, bu ay, geçen ay, bu yıl) veya serbest başlangıç/bitiş sınırları sunar. Yanında dönem toplamı yer alır: **kilometre, tüketilen enerji (kWh) ve yolculuk sayısı** — sunucuda dönemdeki tüm yolculuklar üzerinden hesaplanır, yalnızca yüklenen sayfa üzerinden değil. Bazı yolculuklarda enerji değeri yoksa (salt GPS yolculukları), kWh değeri `*` taşır ve kaç yolculuğu kapsadığını belirtir.
+
+**Seç** modu her yolculuğa bir onay kutusu ve „yüklenenlerin tümü" seçeneği ekler; işaretli yolculukları ekranın altında toplar: sayı, mesafe, enerji, ortalama tüketim ve sürüş süresi.
+
+Ortalama tüketim ağırlıklı hesaplanır (toplam enerji ÷ toplam mesafe), böylece 400 m'lik bir sürüş değeri bozamaz.
+
 ### BMF uyumlu seyahat günlüğü
 - İş ortağı ve seyahat amacı alanları
 - Sıralı numaralandırma ve kilit işlevi
