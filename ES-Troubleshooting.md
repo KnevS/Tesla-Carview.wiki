@@ -260,6 +260,8 @@ for i in $(seq 1 40); do curl -s -o /dev/null -w '%{http_code} ' https://tu-domi
 
 La respuesta indica de dónde viene el 429: cabecera `x-retry-in` → Traefik, página de error HTML → nginx (`limit_req`), `ratelimit-limit`/`ratelimit-remaining` → la propia aplicación. Los valores recomendados y las plantillas están en `docs/02-deployment.es.md`, sección «Funcionamiento detrás de un proxy inverso propio».
 
+**¿No aparece el aviso de limitación y el clic en una vista no hace nada?** Normalmente la instancia se actualizó con la pestaña abierta. La página antigua solicita módulos (`/assets/…`) que ya no existen tras la actualización (HTTP 404). Desde la v3.57.4 la app lo detecta, también en Firefox y cuando falta el CSS, y recarga directamente la vista en la que hiciste clic. Las versiones anteriores perdían el clic y necesitaban un `F5` manual.
+
 ---
 
 ## ¿Sigues atascado?

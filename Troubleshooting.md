@@ -258,6 +258,8 @@ for i in $(seq 1 40); do curl -s -o /dev/null -w '%{http_code} ' https://your-do
 
 The response tells you where the 429 came from: `x-retry-in` header → Traefik, HTML error page → nginx (`limit_req`), `ratelimit-limit`/`ratelimit-remaining` → the app itself. Recommended values and ready-made templates are in `docs/02-deployment.en.md`, section "Running behind your own reverse proxy".
 
+**No throttling notice, and clicking a view does nothing at all?** The instance was then usually updated while the tab was open. The old page requests code chunks (`/assets/…`) that no longer exist after the update (HTTP 404). Since v3.57.4 the app detects this, including in Firefox and for missing CSS, and reloads the view you clicked. Older versions lost the click and needed a manual `F5`.
+
 ---
 
 ## Still stuck?

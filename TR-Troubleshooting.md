@@ -260,6 +260,8 @@ for i in $(seq 1 40); do curl -s -o /dev/null -w '%{http_code} ' https://alan-ad
 
 429’un nereden geldiğini yanıt söyler: `x-retry-in` başlığı → Traefik, HTML hata sayfası → nginx (`limit_req`), `ratelimit-limit`/`ratelimit-remaining` → uygulamanın kendisi. Önerilen değerler ve hazır şablonlar `docs/02-deployment.tr.md`, „Kendi ters proxy’niz arkasında çalıştırma" bölümünde.
 
+**Kısıtlama uyarısı yok ve bir görünüme tıklamak hiçbir şey yapmıyor mu?** Bu durumda kurulum genellikle sekme açıkken güncellenmiştir. Eski sayfa, güncellemeden sonra artık var olmayan kod parçalarını (`/assets/…`) ister (HTTP 404). v3.57.4’ten beri uygulama bunu Firefox’ta ve eksik CSS durumunda da algılar ve tıkladığın görünümü doğrudan yeniden yükler. Eski sürümler tıklamayı kaybediyor ve elle `F5` gerektiriyordu.
+
 ---
 
 ## Hâlâ takılı mısın?

@@ -260,6 +260,8 @@ for i in $(seq 1 40); do curl -s -o /dev/null -w '%{http_code} ' https://votre-d
 
 La réponse indique d'où vient le 429 : en-tête `x-retry-in` → Traefik, page d'erreur HTML → nginx (`limit_req`), `ratelimit-limit`/`ratelimit-remaining` → l'application elle-même. Les valeurs recommandées et les modèles se trouvent dans `docs/02-deployment.fr.md`, section « Exploitation derrière votre propre proxy inverse ».
 
+**Pas de message de limitation, et un clic sur une vue ne fait rien ?** L'instance a alors généralement été mise à jour pendant que l'onglet était ouvert. L'ancienne page demande des modules (`/assets/…`) qui n'existent plus après la mise à jour (HTTP 404). Depuis la v3.57.4, l'application le détecte, y compris dans Firefox et en cas de CSS manquant, et recharge directement la vue cliquée. Les versions antérieures perdaient le clic et nécessitaient un `F5` manuel.
+
 ---
 
 ## Toujours bloqué ?

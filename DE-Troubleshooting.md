@@ -265,6 +265,8 @@ for i in $(seq 1 40); do curl -s -o /dev/null -w '%{http_code} ' https://deine-d
 
 Woher das 429 kommt, verrät die Antwort: `x-retry-in`-Header → Traefik, HTML-Fehlerseite → nginx (`limit_req`), `ratelimit-limit`/`ratelimit-remaining` → die App selbst. Empfohlene Werte und fertige Vorlagen stehen in `docs/02-deployment.md`, Abschnitt „Betrieb hinter einem eigenen Reverse-Proxy".
 
+**Kein Drossel-Hinweis, und der Klick auf eine Ansicht bewirkt gar nichts?** Dann wurde die Instanz meist aktualisiert, während der Tab offen war. Die alte Seite fragt Programmteile (`/assets/…`) an, die es nach dem Update nicht mehr gibt (HTTP 404). Seit v3.57.4 erkennt die App das, auch in Firefox und bei fehlendem CSS, und lädt direkt die angeklickte Ansicht neu. Ältere Versionen verloren den Klick und brauchten ein manuelles `F5`.
+
 ---
 
 ## Immer noch nicht gelöst?
