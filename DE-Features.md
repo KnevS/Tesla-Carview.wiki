@@ -168,6 +168,9 @@ Im Schlaf-Monitor: „Warum schläft mein Auto nicht?" Aus Fleet Telemetry (Tesl
 ### Winter (v3.59.0)
 Was Kälte beim eigenen Auto kostet: Verbrauch nach Temperatur in 5-°C-Stufen gegen die eigene Referenz bei 15–25 °C, Kälte-Aufschlag je Fahrt (auch im Fahrtdetail), Frost-Reichweite der nächsten 7 Tage und Winter-Tipps. Fehlende Außentemperaturen (Fleet Telemetry liefert keine) werden aus Open-Meteo nachgetragen; dabei gehen nur auf ~11 km gerundete Koordinaten hinaus. Die Erinnerung, bei Frost am Ladekabel vorzuklimatisieren, funktioniert seit v3.59.0 wieder.
 
+### Jahresrückblick (v3.60.0)
+Das Fahrzeugjahr in Zahlen: Kilometer, Fahrten, eingespartes CO₂, Laden (Energie, Heimanteil, Kosten), Kilometer pro Monat und Höhepunkte wie längste und kälteste Fahrt. Die Jahreskarte lässt sich als Bild (1080 × 1350) speichern oder teilen; sie enthält nur Zahlen, keine Orte.
+
 ## 🗺️ Routenplaner
 
 Routen im Voraus planen und direkt an die Tesla-Navigation senden:

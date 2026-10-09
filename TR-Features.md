@@ -159,6 +159,9 @@ Uyku monitöründe: „Arabam neden uyumuyor?" Fleet Telemetry (Tesla yalnızca 
 ### Kış (v3.59.0)
 Soğuğun aracına maliyeti: 15–25 °C'deki referansına göre 5 °C'lik aralıklarda tüketim, sürüş başına soğuk ek tüketimi (sürüş detayında da), 7 günlük ayaz menzili ve kış ipuçları. Eksik dış sıcaklıklar yalnızca ~11 km'ye yuvarlanmış koordinatlarla Open-Meteo'dan tamamlanır. Ayazda şarj kablosu takılıyken ön klimatizasyon hatırlatması v3.59.0'dan beri yeniden çalışıyor.
 
+### Yıl özeti (v3.60.0)
+Sürüş yılın rakamlarla: kilometre, sürüş, tasarruf edilen CO₂, şarj (enerji, ev payı, maliyet), aylık kilometre ve en uzun ve en soğuk sürüş gibi öne çıkanlar. Yıl kartı resim olarak (1080 × 1350) kaydedilebilir veya paylaşılabilir; yalnızca rakam içerir, konum içermez.
+
 ## 🗺️ Rota Planlayıcı
 
 **WLTP yerine kişisel menzil (v3.29):** varış SoC'si, sıcaklığa bağlı gerçek tüketiminize göre hesaplanır — güven bandı ve « sınırlı olabilir » uyarısıyla. Salt istatistik.

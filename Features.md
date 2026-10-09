@@ -175,6 +175,9 @@ In the sleep monitor: "Why won't my car sleep?" Fleet Telemetry (Tesla only stre
 ### Winter (v3.59.0)
 What cold costs your own car: consumption by temperature in 5 °C bands against your own reference at 15–25 °C, cold surcharge per trip (also in the trip detail), frost range for the next 7 days and winter tips. Missing outside temperatures (Fleet Telemetry provides none) are filled in from Open-Meteo; only coordinates rounded to ~11 km are sent. The reminder to precondition while plugged in when it freezes works again since v3.59.0.
 
+### Year in review (v3.60.0)
+Your driving year in numbers: kilometres, trips, CO₂ saved, charging (energy, home share, cost), kilometres per month and highlights such as the longest and coldest trip. The year card can be saved or shared as an image (1080 × 1350); it contains only numbers, no locations.
+
 ## 🗺️ Route Planner
 
 Plan routes before you drive and send them directly to your Tesla's navigation:

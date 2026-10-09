@@ -172,6 +172,9 @@ Dans le moniteur de sommeil : « Pourquoi ma voiture ne dort-elle pas ? » Fleet
 ### Hiver (v3.59.0)
 Ce que le froid coûte à ta voiture : consommation selon la température par tranches de 5 °C par rapport à ta référence à 15–25 °C, surcoût par trajet (aussi dans le détail), autonomie par grand froid sur 7 jours et conseils d'hiver. Les températures extérieures manquantes sont complétées via Open-Meteo avec seulement des coordonnées arrondies à ~11 km. Le rappel de préconditionner branché fonctionne à nouveau depuis la v3.59.0.
 
+### Bilan de l'année (v3.60.0)
+Ton année au volant en chiffres : kilomètres, trajets, CO₂ économisé, recharge (énergie, part à domicile, coût), kilomètres par mois et temps forts comme le trajet le plus long et le plus froid. La carte de l'année s'enregistre ou se partage en image (1080 × 1350) ; elle ne contient que des chiffres, aucun lieu.
+
 ## 🗺️ Planificateur d'itinéraire
 
 ### Autonomie personnelle au lieu du WLTP (v3.29)

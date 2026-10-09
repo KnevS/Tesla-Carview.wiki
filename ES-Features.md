@@ -166,6 +166,9 @@ En el monitor de sueño: «¿Por qué no duerme mi coche?». Con Fleet Telemetry
 ### Invierno (v3.59.0)
 Lo que el frío le cuesta a tu coche: consumo según temperatura en tramos de 5 °C frente a tu referencia a 15–25 °C, recargo por frío en cada trayecto (también en el detalle), autonomía con helada para 7 días y consejos de invierno. Las temperaturas exteriores que faltan se completan con Open-Meteo enviando solo coordenadas redondeadas a ~11 km. El recordatorio de preacondicionar con el cable conectado funciona de nuevo desde la v3.59.0.
 
+### Resumen del año (v3.60.0)
+Tu año al volante en cifras: kilómetros, trayectos, CO₂ ahorrado, carga (energía, parte en casa, coste), kilómetros por mes y lo más destacado como el trayecto más largo y el más frío. La tarjeta del año se puede guardar o compartir como imagen (1080 × 1350); solo contiene cifras, ningún lugar.
+
 ## 🗺️ Planificador de ruta
 
 **Autonomía personal en lugar del WLTP (v3.29):** el estado de carga a la llegada se calcula a partir de tu consumo real dependiente de la temperatura, con banda de confianza y aviso «podría quedar justo». Estadística pura.
