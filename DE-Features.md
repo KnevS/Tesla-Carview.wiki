@@ -171,6 +171,9 @@ Was Kälte beim eigenen Auto kostet: Verbrauch nach Temperatur in 5-°C-Stufen g
 ### Jahresrückblick (v3.60.0)
 Das Fahrzeugjahr in Zahlen: Kilometer, Fahrten, eingespartes CO₂, Laden (Energie, Heimanteil, Kosten), Kilometer pro Monat und Höhepunkte wie längste und kälteste Fahrt. Die Jahreskarte lässt sich als Bild (1080 × 1350) speichern oder teilen; sie enthält nur Zahlen, keine Orte.
 
+### Neuigkeiten in der App (v3.61.0)
+Was ein Update Neues bringt, erscheint als Info-Hinweis oben in der App (mit direktem Sprung zur Funktion), als Punkt am Megafon-Symbol und auf der Seite „Neuigkeiten" (`/news`). Die Einträge gehören zur installierten Version, ohne Abfrage bei einem fremden Server; die Marketing-Seite zeigt dieselben Einträge.
+
 ## 🗺️ Routenplaner
 
 Routen im Voraus planen und direkt an die Tesla-Navigation senden:

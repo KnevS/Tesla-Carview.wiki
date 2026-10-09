@@ -175,6 +175,9 @@ Ce que le froid coûte à ta voiture : consommation selon la température par tr
 ### Bilan de l'année (v3.60.0)
 Ton année au volant en chiffres : kilomètres, trajets, CO₂ économisé, recharge (énergie, part à domicile, coût), kilomètres par mois et temps forts comme le trajet le plus long et le plus froid. La carte de l'année s'enregistre ou se partage en image (1080 × 1350) ; elle ne contient que des chiffres, aucun lieu.
 
+### Nouveautés dans l'app (v3.61.0)
+Ce qu'apporte une mise à jour apparaît en message d'information en haut de l'app (avec accès direct à la fonction), en point sur l'icône mégaphone et sur la page « Nouveautés » (`/news`). Les entrées font partie de la version installée, sans serveur tiers ; le site affiche les mêmes entrées.
+
 ## 🗺️ Planificateur d'itinéraire
 
 ### Autonomie personnelle au lieu du WLTP (v3.29)

@@ -162,6 +162,9 @@ Soğuğun aracına maliyeti: 15–25 °C'deki referansına göre 5 °C'lik aral�
 ### Yıl özeti (v3.60.0)
 Sürüş yılın rakamlarla: kilometre, sürüş, tasarruf edilen CO₂, şarj (enerji, ev payı, maliyet), aylık kilometre ve en uzun ve en soğuk sürüş gibi öne çıkanlar. Yıl kartı resim olarak (1080 × 1350) kaydedilebilir veya paylaşılabilir; yalnızca rakam içerir, konum içermez.
 
+### Uygulama içi yenilikler (v3.61.0)
+Bir güncellemenin getirdikleri uygulamanın üstünde bilgi notu olarak (işleve doğrudan geçişle), megafon simgesinde nokta olarak ve „Yenilikler" sayfasında (`/news`) görünür. Girdiler kurulu sürüme aittir, yabancı sunucuya sorulmaz; web sitesi aynı girdileri gösterir.
+
 ## 🗺️ Rota Planlayıcı
 
 **WLTP yerine kişisel menzil (v3.29):** varış SoC'si, sıcaklığa bağlı gerçek tüketiminize göre hesaplanır — güven bandı ve « sınırlı olabilir » uyarısıyla. Salt istatistik.

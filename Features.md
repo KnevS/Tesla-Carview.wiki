@@ -178,6 +178,9 @@ What cold costs your own car: consumption by temperature in 5 °C bands against 
 ### Year in review (v3.60.0)
 Your driving year in numbers: kilometres, trips, CO₂ saved, charging (energy, home share, cost), kilometres per month and highlights such as the longest and coldest trip. The year card can be saved or shared as an image (1080 × 1350); it contains only numbers, no locations.
 
+### In-app news (v3.61.0)
+What an update brings appears as an info notice at the top of the app (with a direct jump to the feature), as a dot on the megaphone icon and on the "What's new" page (`/news`). The entries belong to the installed version, without contacting a third-party server; the website shows the same entries.
+
 ## 🗺️ Route Planner
 
 Plan routes before you drive and send them directly to your Tesla's navigation:

@@ -169,6 +169,9 @@ Lo que el frío le cuesta a tu coche: consumo según temperatura en tramos de 5 
 ### Resumen del año (v3.60.0)
 Tu año al volante en cifras: kilómetros, trayectos, CO₂ ahorrado, carga (energía, parte en casa, coste), kilómetros por mes y lo más destacado como el trayecto más largo y el más frío. La tarjeta del año se puede guardar o compartir como imagen (1080 × 1350); solo contiene cifras, ningún lugar.
 
+### Novedades en la app (v3.61.0)
+Lo que trae cada actualización aparece como aviso informativo arriba en la app (con salto directo a la función), como punto en el icono de megáfono y en la página «Novedades» (`/news`). Las entradas pertenecen a la versión instalada, sin consultar servidores ajenos; la web muestra las mismas entradas.
+
 ## 🗺️ Planificador de ruta
 
 **Autonomía personal en lugar del WLTP (v3.29):** el estado de carga a la llegada se calcula a partir de tu consumo real dependiente de la temperatura, con banda de confianza y aviso «podría quedar justo». Estadística pura.
