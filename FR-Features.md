@@ -166,6 +166,9 @@ Sources : `battery_snapshots`, `trips`, `charging_sessions`, plus un appel Open-
 ### Certificat SoH (v3.46.0)
 Certificat de santé de la batterie en PDF pour restitution de leasing/revente — autonomie à 100 %, taux de dégradation, prévision jusqu'à 80 %, SoH en % en option. Estimation statistique, sans garantie.
 
+### Détective du sommeil (v3.58.0)
+Dans le moniteur de sommeil : « Pourquoi ma voiture ne dort-elle pas ? » Fleet Telemetry (Tesla n'envoie des données que lorsque la voiture est éveillée) montre combien de temps la voiture était éveillée à l'arrêt et ce que cela coûte en charge et en argent. Avec une répartition journalière et des indices fondés sur les données : consommation à l'arrêt (mode Sentinelle, climatisation), phases de sommeil qui se terminent après quelques minutes, réveils réguliers. Nécessite Fleet Telemetry active.
+
 ## 🗺️ Planificateur d'itinéraire
 
 ### Autonomie personnelle au lieu du WLTP (v3.29)

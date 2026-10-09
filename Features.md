@@ -169,6 +169,9 @@ Sources: `battery_snapshots`, `trips`, `charging_sessions`, plus a single Open-M
 ### SoH certificate (v3.46.0)
 Battery health certificate as PDF for lease return/resale — range at 100%, degradation rate, projection to 80%, optional SoH in %. Statistical estimate, no warranty.
 
+### Sleep detective (v3.58.0)
+In the sleep monitor: "Why won't my car sleep?" Fleet Telemetry (Tesla only streams while the car is awake) shows how long the car was awake while parked and what that costs in charge and money. Plus a daily breakdown and data-backed hints on the cause: power draw while parked (Sentry Mode, climate control), sleep phases that end after minutes, regular wake-ups. Requires active Fleet Telemetry.
+
 ## 🗺️ Route Planner
 
 Plan routes before you drive and send them directly to your Tesla's navigation:

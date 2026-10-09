@@ -153,6 +153,9 @@ Kaynaklar: `battery_snapshots`, `trips`, `charging_sessions`, artı ön iklimlen
 ### SoH sertifikası (v3.46.0)
 Leasing iadesi/satış için PDF batarya sağlık sertifikası — %100'de menzil, bozunma oranı, %80'e kadar tahmin, isteğe bağlı %SoH. İstatistiksel tahmin, garanti yok.
 
+### Uyku dedektifi (v3.58.0)
+Uyku monitöründe: „Arabam neden uyumuyor?" Fleet Telemetry (Tesla yalnızca araç uyanıkken veri gönderir) aracın park hâlinde ne kadar uyanık kaldığını ve bunun şarj ve para olarak maliyetini gösterir. Ayrıca günlük dağılım ve nedene dair verilere dayalı ipuçları: park hâlinde güç çekimi (Nöbetçi Modu, klima), dakikalar içinde biten uyku evreleri, düzenli uyanmalar. Etkin Fleet Telemetry gerektirir.
+
 ## 🗺️ Rota Planlayıcı
 
 **WLTP yerine kişisel menzil (v3.29):** varış SoC'si, sıcaklığa bağlı gerçek tüketiminize göre hesaplanır — güven bandı ve « sınırlı olabilir » uyarısıyla. Salt istatistik.

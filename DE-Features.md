@@ -162,6 +162,9 @@ Quellen: `battery_snapshots`, `trips`, `charging_sessions`, plus eine externe Op
 ### SoH-Zertifikat (v3.46.0)
 Batterie-Gesundheitszertifikat als PDF für Leasingrückgabe/Wiederverkauf — Reichweite bei 100 %, Degradationsrate, Prognose bis 80 %, optional SoH in %. Statistische Schätzung, ohne Gewährleistung.
 
+### Schlaf-Detektiv (v3.58.0)
+Im Schlaf-Monitor: „Warum schläft mein Auto nicht?" Aus Fleet Telemetry (Tesla sendet nur, solange das Auto wach ist) ergibt sich, wie lange das Auto im Stand wach war und was das an Ladestand und Geld kostet. Dazu ein Tagesverlauf und datenbelegte Hinweise auf die Ursache: Leistungsaufnahme im Stand (Wächter-Modus, Klimatisierung), Schlafphasen, die nach Minuten enden, regelmäßiges Wecken. Benötigt aktive Fleet Telemetry.
+
 ## 🗺️ Routenplaner
 
 Routen im Voraus planen und direkt an die Tesla-Navigation senden:
