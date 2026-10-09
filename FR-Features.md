@@ -169,6 +169,9 @@ Certificat de santé de la batterie en PDF pour restitution de leasing/revente �
 ### Détective du sommeil (v3.58.0)
 Dans le moniteur de sommeil : « Pourquoi ma voiture ne dort-elle pas ? » Fleet Telemetry (Tesla n'envoie des données que lorsque la voiture est éveillée) montre combien de temps la voiture était éveillée à l'arrêt et ce que cela coûte en charge et en argent. Avec une répartition journalière et des indices fondés sur les données : consommation à l'arrêt (mode Sentinelle, climatisation), phases de sommeil qui se terminent après quelques minutes, réveils réguliers. Nécessite Fleet Telemetry active.
 
+### Hiver (v3.59.0)
+Ce que le froid coûte à ta voiture : consommation selon la température par tranches de 5 °C par rapport à ta référence à 15–25 °C, surcoût par trajet (aussi dans le détail), autonomie par grand froid sur 7 jours et conseils d'hiver. Les températures extérieures manquantes sont complétées via Open-Meteo avec seulement des coordonnées arrondies à ~11 km. Le rappel de préconditionner branché fonctionne à nouveau depuis la v3.59.0.
+
 ## 🗺️ Planificateur d'itinéraire
 
 ### Autonomie personnelle au lieu du WLTP (v3.29)

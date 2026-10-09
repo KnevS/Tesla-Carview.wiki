@@ -165,6 +165,9 @@ Batterie-Gesundheitszertifikat als PDF für Leasingrückgabe/Wiederverkauf — R
 ### Schlaf-Detektiv (v3.58.0)
 Im Schlaf-Monitor: „Warum schläft mein Auto nicht?" Aus Fleet Telemetry (Tesla sendet nur, solange das Auto wach ist) ergibt sich, wie lange das Auto im Stand wach war und was das an Ladestand und Geld kostet. Dazu ein Tagesverlauf und datenbelegte Hinweise auf die Ursache: Leistungsaufnahme im Stand (Wächter-Modus, Klimatisierung), Schlafphasen, die nach Minuten enden, regelmäßiges Wecken. Benötigt aktive Fleet Telemetry.
 
+### Winter (v3.59.0)
+Was Kälte beim eigenen Auto kostet: Verbrauch nach Temperatur in 5-°C-Stufen gegen die eigene Referenz bei 15–25 °C, Kälte-Aufschlag je Fahrt (auch im Fahrtdetail), Frost-Reichweite der nächsten 7 Tage und Winter-Tipps. Fehlende Außentemperaturen (Fleet Telemetry liefert keine) werden aus Open-Meteo nachgetragen; dabei gehen nur auf ~11 km gerundete Koordinaten hinaus. Die Erinnerung, bei Frost am Ladekabel vorzuklimatisieren, funktioniert seit v3.59.0 wieder.
+
 ## 🗺️ Routenplaner
 
 Routen im Voraus planen und direkt an die Tesla-Navigation senden:

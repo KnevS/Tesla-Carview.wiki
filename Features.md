@@ -172,6 +172,9 @@ Battery health certificate as PDF for lease return/resale — range at 100%, deg
 ### Sleep detective (v3.58.0)
 In the sleep monitor: "Why won't my car sleep?" Fleet Telemetry (Tesla only streams while the car is awake) shows how long the car was awake while parked and what that costs in charge and money. Plus a daily breakdown and data-backed hints on the cause: power draw while parked (Sentry Mode, climate control), sleep phases that end after minutes, regular wake-ups. Requires active Fleet Telemetry.
 
+### Winter (v3.59.0)
+What cold costs your own car: consumption by temperature in 5 °C bands against your own reference at 15–25 °C, cold surcharge per trip (also in the trip detail), frost range for the next 7 days and winter tips. Missing outside temperatures (Fleet Telemetry provides none) are filled in from Open-Meteo; only coordinates rounded to ~11 km are sent. The reminder to precondition while plugged in when it freezes works again since v3.59.0.
+
 ## 🗺️ Route Planner
 
 Plan routes before you drive and send them directly to your Tesla's navigation:

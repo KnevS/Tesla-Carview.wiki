@@ -163,6 +163,9 @@ Certificado de salud de la batería en PDF para devolución de leasing/reventa �
 ### Detective del sueño (v3.58.0)
 En el monitor de sueño: «¿Por qué no duerme mi coche?». Con Fleet Telemetry (Tesla solo envía datos mientras el coche está despierto) se ve cuánto tiempo estuvo despierto el coche aparcado y cuánto cuesta en carga y dinero. Además, un desglose diario e indicios basados en datos sobre la causa: consumo aparcado (modo Centinela, climatización), fases de sueño que terminan en minutos, despertares regulares. Requiere Fleet Telemetry activa.
 
+### Invierno (v3.59.0)
+Lo que el frío le cuesta a tu coche: consumo según temperatura en tramos de 5 °C frente a tu referencia a 15–25 °C, recargo por frío en cada trayecto (también en el detalle), autonomía con helada para 7 días y consejos de invierno. Las temperaturas exteriores que faltan se completan con Open-Meteo enviando solo coordenadas redondeadas a ~11 km. El recordatorio de preacondicionar con el cable conectado funciona de nuevo desde la v3.59.0.
+
 ## 🗺️ Planificador de ruta
 
 **Autonomía personal en lugar del WLTP (v3.29):** el estado de carga a la llegada se calcula a partir de tu consumo real dependiente de la temperatura, con banda de confianza y aviso «podría quedar justo». Estadística pura.

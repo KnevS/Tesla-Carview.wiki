@@ -156,6 +156,9 @@ Leasing iadesi/satış için PDF batarya sağlık sertifikası — %100'de menzi
 ### Uyku dedektifi (v3.58.0)
 Uyku monitöründe: „Arabam neden uyumuyor?" Fleet Telemetry (Tesla yalnızca araç uyanıkken veri gönderir) aracın park hâlinde ne kadar uyanık kaldığını ve bunun şarj ve para olarak maliyetini gösterir. Ayrıca günlük dağılım ve nedene dair verilere dayalı ipuçları: park hâlinde güç çekimi (Nöbetçi Modu, klima), dakikalar içinde biten uyku evreleri, düzenli uyanmalar. Etkin Fleet Telemetry gerektirir.
 
+### Kış (v3.59.0)
+Soğuğun aracına maliyeti: 15–25 °C'deki referansına göre 5 °C'lik aralıklarda tüketim, sürüş başına soğuk ek tüketimi (sürüş detayında da), 7 günlük ayaz menzili ve kış ipuçları. Eksik dış sıcaklıklar yalnızca ~11 km'ye yuvarlanmış koordinatlarla Open-Meteo'dan tamamlanır. Ayazda şarj kablosu takılıyken ön klimatizasyon hatırlatması v3.59.0'dan beri yeniden çalışıyor.
+
 ## 🗺️ Rota Planlayıcı
 
 **WLTP yerine kişisel menzil (v3.29):** varış SoC'si, sıcaklığa bağlı gerçek tüketiminize göre hesaplanır — güven bandı ve « sınırlı olabilir » uyarısıyla. Salt istatistik.
